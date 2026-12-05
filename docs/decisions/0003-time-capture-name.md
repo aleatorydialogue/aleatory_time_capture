@@ -1,6 +1,6 @@
 # 0003: Adopt Aleatory Time Capture as the service name
 
-- Status: Accepted
+- Website identity superseded by [0004](0004-time-machine-website.md).
 - Date: 2026-10-02
 - Owners: Founder
 

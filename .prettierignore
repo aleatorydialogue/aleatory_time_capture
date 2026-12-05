@@ -5,3 +5,5 @@ package-lock.json
 PROJECT_BRIEF.md
 public/splat-viewer
 public/site_video
+# Upstream brand kit, retained byte-for-byte.
+src/styles/brand-v1.css

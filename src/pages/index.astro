@@ -1,8 +1,14 @@
 ---
 import ApplicationForm from "../components/ApplicationForm.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import BrandLockup from "../components/BrandLockup.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import scene from "../../public/splat-viewer/scene.foundry.json";
+const filmBase =
+  import.meta.env.PUBLIC_HOMEPAGE_FILM_BASE ||
+  "https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-orbital-v1";
+const film = `${filmBase}/time-machine-capture-study.mp4`;
+const poster = `${filmBase}/time-machine-capture-study-poster.jpg`;
 const sceneMB = Math.ceil(
   (scene.model_bytes + scene.static_model_bytes) / 1000000,
 );
@@ -16,7 +22,7 @@ const sceneMB = Math.ceil(
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">Experimental spatial capture</p>
-          <h1 id="hero-title">aleatory <em>Time Capture</em></h1>
+          <h1 id="hero-title" class="hero-title"><BrandLockup /></h1>
           <p class="product-line">Remembering Presence</p>
           <p class="hero-lede">
             Real moments, reconstructed in space. We use multiple cameras to
@@ -43,23 +49,16 @@ const sceneMB = Math.ceil(
             muted
             playsinline
             preload="metadata"
-            poster="https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-20261105/opal-73dff5a411cb4d74-poster.jpg"
+            poster={poster}
             aria-describedby="hero-film-caption"
           >
-            <source
-              src="https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-20261105/opal-0cb2ee6478454a82.mp4"
-              type="video/mp4"
-            />
+            <source src={film} type="video/mp4" />
             Your browser does not support embedded video. You can
-            <a href="https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-20261105/opal-0cb2ee6478454a82.mp4"
-              >watch the capture study directly</a
-            >.
+            <a href={film}>watch the capture study directly</a>.
           </video>
           <figcaption id="hero-film-caption">
             <span>Capture study · 00:39</span>
-            <a href="https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-20261105/opal-0cb2ee6478454a82.mp4"
-              >Watch the film directly</a
-            >
+            <a href={film}>Watch the film directly</a>
           </figcaption>
         </figure>
       </section>
@@ -110,15 +109,20 @@ const sceneMB = Math.ceil(
             and playback depend on your connection and device. Dynamic capture is
             still experimental, and results vary by scene.
           </p>
-          <a class="text-link" href="https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-20261105/opal-0cb2ee6478454a82.mp4"
+          <a class="text-link" href={film}
             >Watch the film if the viewer cannot run</a
           >
         </div>
         <div class="splat-stage" data-splat-stage>
           <div class="splat-placeholder">
-            <span class="splat-orbit splat-orbit-one" aria-hidden="true"></span>
-            <span class="splat-orbit splat-orbit-two" aria-hidden="true"></span>
-            <span class="splat-point" aria-hidden="true"></span>
+            <img
+              class="splat-emblem"
+              src="/brand/v1/master.svg"
+              width="144"
+              height="144"
+              alt=""
+              loading="lazy"
+            />
             <button class="button button-light" type="button" data-load-splat>
               Load interactive scene <span aria-hidden="true">↗</span>
             </button>
@@ -127,9 +131,7 @@ const sceneMB = Math.ceil(
           <noscript>
             <p class="splat-noscript">
               JavaScript is required for the interactive viewer. You can
-              <a href="https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-20261105/opal-0cb2ee6478454a82.mp4"
-                >watch the capture film</a
-              >.
+              <a href={film}>watch the capture film</a>.
             </p>
           </noscript>
         </div>
@@ -281,12 +283,15 @@ const sceneMB = Math.ceil(
     </main>
 
     <footer>
-      <a class="wordmark" href="#top"
-        ><span class="wordmark-mark" aria-hidden="true"></span><span
-          >aleatory <i>Time Capture</i></span
-        ></a
-      >
-      <p>Preserving meaningful pieces of reality.</p>
+      <div class="footer-signature">
+        <a href="#top" aria-label="aleatory Time Machine, back to top"
+          ><BrandLockup /></a
+        >
+        <div class="aleatory-accent-bar" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <p>Preserving Human Presence</p>
       <p class="footer-meta">
         An experimental project by <span class="brand-name">aleatory</span> · Connecticut
         · <a href="/privacy/">Privacy</a>

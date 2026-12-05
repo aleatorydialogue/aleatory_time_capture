@@ -1,5 +1,21 @@
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/fonts/eb-garamond-latin-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --serif:
+    "EB Garamond", "Iowan Old Style", Baskerville, "Times New Roman", serif;
   --sans: Inter, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -56,41 +72,24 @@ textarea {
   color: var(--color-text);
   background: var(--color-background);
 }
-.wordmark {
+.brand-lockup {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+.nav-brand {
   display: inline-flex;
-  gap: 0.75rem;
   align-items: center;
-  text-decoration: none;
-  text-transform: none;
-  letter-spacing: 0.06em;
-  font-size: 0.72rem;
-  font-weight: 600;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
 }
-.wordmark i {
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 400;
-}
-.wordmark-mark {
-  flex: 0 0 1.25rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  display: inline-block;
-  position: relative;
-}
-.wordmark-mark::after {
-  content: "";
-  position: absolute;
-  width: 0.35rem;
-  height: 0.35rem;
-  border-radius: 50%;
-  background: var(--color-brand);
-  top: 0.15rem;
-  right: -0.15rem;
+.nav-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 nav {
   display: flex;
@@ -120,12 +119,12 @@ nav a {
 }
 
 .hero {
-  min-height: calc(100svh - 86px);
+  min-height: min(42rem, calc(100svh - 86px));
   background: var(--color-background);
   color: var(--color-text);
   display: grid;
   grid-template-columns: 1.03fr 0.97fr;
-  padding: 6vw 4vw 4vw;
+  padding: clamp(2.5rem, 5vw, 5rem) 4vw;
   gap: 5vw;
 }
 .hero-copy {
@@ -152,16 +151,19 @@ h1 {
   letter-spacing: -0.045em;
   max-width: 11ch;
 }
-h1 em {
-  color: var(--color-text);
-  font-weight: 400;
+.hero-title {
+  max-width: none;
+  width: min(100%, 34rem);
+  margin: clamp(0.8rem, 2vw, 2rem) 0;
+  line-height: 1;
 }
 .product-line {
-  margin: 0.3rem 0 0.4rem;
-  color: var(--color-brand);
+  margin: 0;
+  color: var(--color-text);
   font-family: var(--serif);
-  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
-  letter-spacing: 0.02em;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 .hero-lede {
   max-width: 35rem;
@@ -209,7 +211,7 @@ h1 em {
   text-underline-offset: 0.3rem;
 }
 .hero-caption {
-  margin-top: auto;
+  margin-top: 2rem;
   color: var(--color-text-muted);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -412,9 +414,10 @@ h1 em {
   overflow: hidden;
   background: var(--color-surface-alt);
 }
-.splat-placeholder > :not(.splat-orbit, .splat-point) {
-  position: relative;
-  z-index: 2;
+.splat-emblem {
+  width: clamp(4rem, 13vw, 9rem);
+  max-height: 40%;
+  height: auto;
 }
 .splat-placeholder > p {
   margin: 0;
@@ -422,35 +425,6 @@ h1 em {
   font-size: 0.63rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-.splat-orbit {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border: 1px solid var(--color-interactive-highlight);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-18deg);
-}
-.splat-orbit-one {
-  width: 62%;
-  height: 32%;
-}
-.splat-orbit-two {
-  width: 32%;
-  height: 65%;
-  border-color: var(--color-border);
-  transform: translate(-50%, -50%) rotate(52deg);
-}
-.splat-point {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: var(--color-interactive-highlight);
-  box-shadow: none;
-  transform: translate(-50%, -50%);
 }
 .splat-noscript {
   position: absolute;
@@ -758,9 +732,19 @@ footer {
   color: var(--color-text);
   padding: 3rem 4vw;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: end;
+  border-top: 1px solid var(--color-border);
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
   gap: 2rem;
+}
+.footer-signature {
+  width: min(12rem, 100%);
+}
+.footer-signature a {
+  display: block;
+}
+.footer-signature .aleatory-accent-bar {
+  margin-top: 0.65rem;
 }
 footer > p {
   margin: 0;
@@ -786,9 +770,6 @@ footer > p {
   .hero {
     grid-template-columns: 1fr;
     min-height: auto;
-  }
-  .hero-copy {
-    min-height: 620px;
   }
   .manifesto,
   .spatial-example,
@@ -830,17 +811,8 @@ footer > p {
     padding-inline: max(1rem, env(safe-area-inset-left))
       max(1rem, env(safe-area-inset-right));
   }
-  .site-header .wordmark {
-    gap: 0.45rem;
-    font-size: 0.58rem;
-    letter-spacing: 0.045em;
-  }
-  .site-header .wordmark i {
-    display: inline;
-    font-size: 0.78rem;
-  }
   .hero {
-    padding: 4.5rem 1.2rem 2rem;
+    padding: 2rem 1.2rem;
     gap: 2.75rem;
   }
   .hero-copy {
@@ -882,17 +854,12 @@ footer > p {
 }
 
 @media (max-width: 350px) {
-  .site-header .wordmark-mark {
-    flex-basis: 1rem;
-    width: 1rem;
-    height: 1rem;
+  .site-header {
+    padding-inline: max(0.5rem, env(safe-area-inset-left))
+      max(0.5rem, env(safe-area-inset-right));
   }
-  .site-header .wordmark {
-    gap: 0.35rem;
-    font-size: 0.52rem;
-  }
-  .site-header .wordmark i {
-    font-size: 0.68rem;
+  .nav-brand img {
+    width: 40px;
   }
   .nav-cta {
     padding-inline: 0.85rem;
@@ -1002,10 +969,6 @@ a:hover {
 }
 
 @media (max-width: 30rem) {
-  .site-header .wordmark-name i {
-    display: block;
-    white-space: nowrap;
-  }
   .nav-actions {
     gap: 0.1875rem;
   }
@@ -1013,17 +976,6 @@ a:hover {
     padding-inline: 0.4375rem;
   }
 }
-@media (max-width: 24.25rem) {
-  .site-header .wordmark-name i {
-    display: none;
-  }
-}
-@media (width < 22.5rem) {
-  .site-header .wordmark-name {
-    display: none;
-  }
-}
-
 /* Sparse editorial accents matching the blue/green/purple/yellow palette. */
 .nav-omnema {
   color: var(--color-text);

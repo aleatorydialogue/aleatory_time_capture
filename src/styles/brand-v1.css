@@ -1,0 +1,20 @@
+:root {
+  --aleatory-blue: #47B9F8;
+  --aleatory-green: #39E879;
+  --aleatory-purple: #AA56F7;
+  --aleatory-yellow: #F2EC51;
+  --aleatory-silver: #B5B8C3;
+  --aleatory-dark: #0B0D12;
+  --aleatory-warmWhite: #F2F1EE;
+  --aleatory-ink: #353943;
+  --aleatory-blue-share: 23%;
+  --aleatory-green-share: 47%;
+  --aleatory-purple-share: 15%;
+  --aleatory-yellow-share: 15%;
+}
+.aleatory-accent-bar { display: flex; width: 100%; height: 5px; gap: 0; opacity: 1; }
+.aleatory-accent-bar > span { display: block; flex-shrink: 0; }
+.aleatory-accent-bar > span:nth-child(1) { width: var(--aleatory-blue-share); background: var(--aleatory-blue); }
+.aleatory-accent-bar > span:nth-child(2) { width: var(--aleatory-green-share); background: var(--aleatory-green); }
+.aleatory-accent-bar > span:nth-child(3) { width: var(--aleatory-purple-share); background: var(--aleatory-purple); }
+.aleatory-accent-bar > span:nth-child(4) { width: var(--aleatory-yellow-share); background: var(--aleatory-yellow); }

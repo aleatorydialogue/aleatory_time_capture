@@ -1,21 +1,21 @@
 /* Spectral Darkroom: shared primitives, then semantic roles. */
 :root {
   color-scheme: dark;
-  --palette-black: #0b0d12;
+  --palette-black: var(--aleatory-dark);
   --palette-charcoal: #151922;
   --palette-slate: #1c202a;
   --palette-graphite: #292b2e;
   --palette-graphite-raised: #34373a;
-  --palette-white: #f2f1ee;
-  --palette-gray: #b5b8c3;
+  --palette-white: var(--aleatory-warmWhite);
+  --palette-gray: var(--aleatory-silver);
   --palette-border: #343740;
   --palette-control-border: #777c8b;
-  --palette-green: #20ea72;
+  --palette-green: var(--aleatory-green);
   --palette-green-hover: #51ef8a;
-  --palette-purple: #a249fc;
-  --palette-blue: #48bbff;
+  --palette-purple: var(--aleatory-purple);
+  --palette-blue: var(--aleatory-blue);
   --palette-blue-hover: #79cdff;
-  --palette-yellow: #f1f437;
+  --palette-yellow: var(--aleatory-yellow);
   --palette-error: #ffaaa0;
 
   --color-background: var(--palette-black);

@@ -1,15 +1,16 @@
 ---
+import BrandLockup from "../components/BrandLockup.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="Privacy — aleatory Time Capture"
-  description="How aleatory Time Capture handles Founding Captures application information."
+  title="Privacy — aleatory Time Machine"
+  description="How aleatory Time Machine handles Founding Captures application information."
 >
   <main id="main" class="legal-page">
-    <a class="legal-back" href="/"
-      >← <span class="brand-name">aleatory</span> Time Capture</a
-    >
+    <a class="legal-back" href="/" aria-label="Back to aleatory Time Machine">
+      <span aria-hidden="true">←</span><BrandLockup />
+    </a>
     <p class="section-index">Privacy notice · v0</p>
     <h1>Application privacy</h1>
     <p class="legal-updated">Effective September 8, 2026</p>
@@ -77,8 +78,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     background: var(--color-background);
   }
   .legal-back {
-    display: inline-block;
-    margin-bottom: clamp(4rem, 10vw, 8rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: min(14rem, 100%);
+    margin-bottom: clamp(2rem, 6vw, 5rem);
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;

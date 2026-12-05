@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -18 1248 1248" role="img" aria-labelledby="title desc">
+<title id="title">Aleatory compact</title><desc id="desc">Asymmetric orbital emblem with four weighted nodes.</desc>
+<circle id="outer-ring" cx="614" cy="606" r="510" fill="none" stroke="#B5B8C3" stroke-width="21"/>
+<path id="inner-orbit" d="M 279 422 C 360 309 490 246 615 250 C 815 252 969 404 969 600 C 969 775 862 888 720 929 C 530 1011 334 926 249 743 C 202 643 228 529 279 422 Z" fill="none" stroke="#B5B8C3" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="blue-orbit" d="M 109.4 680 C 137 561 208 475 279 422 C 385 350 516 340 626 377 C 762 431 893 550 975 673 C 1038 761 1051 843 1007 931" fill="none" stroke="#B5B8C3" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="sweep-orbit" d="M 397 1067 C 286 977 257 854 312 708 C 366 568 495 444 626 377 C 739 320 845 279 928 302 C 1025 320 1083 376 1084 456 C 1089 545 1037 631 975 681 C 856 783 735 796 623 759 C 543 735 477 703 425 666 C 350 615 267 535 265 469 Q 264 441 279 422" fill="none" stroke="#B5B8C3" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="node-blue" cx="279" cy="422" r="58.24861" fill="#47B9F8"/>
+<circle id="node-green" cx="720" cy="929" r="83.26656" fill="#39E879"/>
+<circle id="node-purple" cx="425" cy="666" r="47.04000" fill="#AA56F7"/>
+<circle id="node-yellow" cx="928" cy="302" r="47.04000" fill="#F2EC51"/>
+
+</svg>
