@@ -293,37 +293,43 @@ h2 {
 .orbits g + g ellipse {
   stroke-opacity: 0.2;
 }
-.orbits circle {
-  stroke: none;
-}
-
-/* One glint on the upper arc, arriving at the existing gold marker. */
+/* SVG translations keep the resting composition without a motion path. */
 .orbit-glint {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (offset-path: path("M0 0 L1 1")) {
-    .orbit-glint {
-      offset-path: path("M669 231.8 A697 285 0 0 1 1071.5 257.8");
+    .orbit-point {
+      transform: none;
+      offset-path: var(--arc);
       offset-anchor: 0 0;
-      animation: settle 3.6s 350ms;
+      offset-distance: 100%;
+      animation: settle 2.4s cubic-bezier(0.33, 0.15, 0.48, 1) var(--delay)
+        backwards;
+    }
+    .orbit-glint {
+      animation: glint 2.4s ease-in-out var(--delay);
     }
     @keyframes settle {
-      0% {
+      from {
         offset-distance: 0%;
         opacity: 0;
-        animation-timing-function: cubic-bezier(0.33, 0.15, 0.48, 1);
       }
-      24% {
-        opacity: 0.78;
-      }
-      78% {
-        offset-distance: 100%;
+      18% {
         opacity: 1;
       }
-      100% {
+      to {
         offset-distance: 100%;
+      }
+    }
+    @keyframes glint {
+      0%,
+      92%,
+      100% {
         opacity: 0;
+      }
+      30% {
+        opacity: 0.76;
       }
     }
   }

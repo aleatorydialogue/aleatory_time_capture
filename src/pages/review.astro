@@ -15,6 +15,51 @@ const poster = `${filmBase}/time-machine-capture-study-poster.jpg`;
 const sceneMB = Math.ceil(
   (scene.model_bytes + scene.static_model_bytes) / 1000000,
 );
+
+// Start each point on its own ellipse. The end coordinates are the still artwork.
+const orbits = [
+  {
+    tilt: -25,
+    rx: 697,
+    ry: 285,
+    dotted: true,
+    points: [
+      { color: "blue", from: "96 592.6", x: 89.7, y: 445.1, r: 6, delay: 440 },
+      {
+        color: "yellow",
+        from: "669 231.8",
+        x: 1071.5,
+        y: 257.8,
+        r: 5,
+        delay: 180,
+      },
+    ],
+  },
+  {
+    tilt: 28,
+    rx: 647,
+    ry: 333,
+    dotted: false,
+    points: [
+      {
+        color: "purple",
+        from: "125.3 467.7",
+        x: 256.2,
+        y: 309,
+        r: 5,
+        delay: 310,
+      },
+      {
+        color: "green",
+        from: "1412.6 525.6",
+        x: 1347.5,
+        y: 660,
+        r: 7,
+        delay: 570,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout>
@@ -124,56 +169,68 @@ const sceneMB = Math.ceil(
               fetchpriority="high"
             />
             <svg class="orbits" viewBox="0 0 1536 1024" aria-hidden="true">
-              <defs>
-                <radialGradient id="orbit-light">
-                  <stop stop-color="var(--color-text)" stop-opacity=".8"></stop>
-                  <stop
-                    offset=".2"
-                    stop-color="var(--color-text)"
-                    stop-opacity=".23"></stop>
-                  <stop
-                    offset=".5"
-                    stop-color="var(--color-yellow)"
-                    stop-opacity=".07"></stop>
-                  <stop
-                    offset="1"
-                    stop-color="var(--color-yellow)"
-                    stop-opacity="0"></stop>
-                </radialGradient>
-              </defs>
-              <g
-                transform="rotate(-25 766 514)"
-                fill="none"
-                stroke="currentColor"
-              >
-                <ellipse cx="766" cy="514" rx="697" ry="285"></ellipse>
-                <ellipse
-                  cx="766"
-                  cy="514"
-                  rx="710"
-                  ry="298"
-                  stroke-dasharray="2 12"></ellipse>
-                <circle cx="89.7" cy="445.1" r="6" fill="var(--color-blue)"
-                ></circle>
-                <circle cx="1071.5" cy="257.8" r="5" fill="var(--color-yellow)"
-                ></circle>
-                <g class="orbit-glint" stroke="none" fill="url(#orbit-light)">
-                  <circle r="32"></circle>
-                  <ellipse rx="76" ry="2.2"></ellipse>
-                  <circle r="3.8" fill="var(--color-text)"></circle>
-                </g>
-              </g>
-              <g
-                transform="rotate(28 766 514)"
-                fill="none"
-                stroke="currentColor"
-              >
-                <ellipse cx="766" cy="514" rx="647" ry="333"></ellipse>
-                <circle cx="256.2" cy="309" r="5" fill="var(--color-purple)"
-                ></circle>
-                <circle cx="1347.5" cy="660" r="7" fill="var(--color-green)"
-                ></circle>
-              </g>
+              {
+                orbits.map(({ tilt, rx, ry, dotted, points }) => (
+                  <g
+                    transform={`rotate(${tilt} 766 514)`}
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <ellipse cx="766" cy="514" rx={rx} ry={ry} />
+                    {dotted && (
+                      <ellipse
+                        cx="766"
+                        cy="514"
+                        rx={rx + 13}
+                        ry={ry + 13}
+                        stroke-dasharray="2 12"
+                      />
+                    )}
+                    {points.map(({ color, from, x, y, r, delay }) => (
+                      <g
+                        class="orbit-point"
+                        transform={`translate(${x} ${y})`}
+                        stroke="none"
+                        style={{
+                          "--arc": `path("M${from} A${rx} ${ry} 0 0 1 ${x} ${y}")`,
+                          "--delay": `${delay}ms`,
+                          color: `var(--color-${color})`,
+                        }}
+                      >
+                        <defs>
+                          <radialGradient id={`light-${color}`}>
+                            <stop
+                              stop-color="var(--color-text)"
+                              stop-opacity=".8"
+                            />
+                            <stop
+                              offset=".2"
+                              stop-color="currentColor"
+                              stop-opacity=".28"
+                            />
+                            <stop
+                              offset=".5"
+                              stop-color="currentColor"
+                              stop-opacity=".09"
+                            />
+                            <stop
+                              offset="1"
+                              stop-color="currentColor"
+                              stop-opacity="0"
+                            />
+                          </radialGradient>
+                        </defs>
+                        <circle r={r} fill="currentColor" />
+                        <g class="orbit-glint" fill={`url(#light-${color})`}>
+                          <circle r="32" />
+                          <ellipse rx="62" ry="2.2" />
+                          <circle r="3" fill="var(--color-text)" />
+                        </g>
+                      </g>
+                    ))}
+                  </g>
+                ))
+              }
             </svg>
           </div>
           <figcaption>The playroom · Stylized capture</figcaption>
