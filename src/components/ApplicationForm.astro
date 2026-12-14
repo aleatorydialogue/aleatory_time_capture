@@ -1,7 +1,10 @@
 ---
 const configuredEndpoint =
   import.meta.env.PUBLIC_APPLICATION_FORM_ENDPOINT?.trim();
-const formReady = Boolean(configuredEndpoint);
+interface Props {
+  preview?: boolean;
+}
+const formReady = !Astro.props.preview && Boolean(configuredEndpoint);
 const formAction = formReady ? configuredEndpoint : undefined;
 ---
 

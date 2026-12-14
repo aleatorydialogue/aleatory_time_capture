@@ -1,0 +1,210 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  film: string;
+  poster: string;
+}
+const { film, poster } = Astro.props;
+const chapters = [
+  { title: "The room", start: 0 },
+  { title: "The people", start: 9.5 },
+  { title: "Reconstruction", start: 14 },
+  { title: "Movement", start: 27.5 },
+  { title: "The scene", start: 32 },
+];
+---
+
+<dialog id="capture-film" aria-labelledby="film-title">
+  <form method="dialog">
+    <h2 id="film-title">Capture study <span>00:39</span></h2>
+    <button autofocus aria-label="Close film"><Icon name="close" /></button>
+  </form>
+  <video
+    controls
+    playsinline
+    muted
+    preload="none"
+    poster={poster}
+    aria-label="How we reconstructed a family playing together in a room"
+  >
+    <source src={film} type="video/mp4" />
+  </video>
+  <div class="chapters" role="group" aria-label="Jump to a chapter">
+    {
+      chapters.map(({ title, start }) => (
+        <button type="button" data-start={start}>
+          <span>00:{String(Math.floor(start)).padStart(2, "0")}</span>
+          {title}
+        </button>
+      ))
+    }
+  </div>
+  <a href={film}>Watch the film directly <Icon name="external" /></a>
+</dialog>
+
+<script>
+  const modal = document.querySelector<HTMLDialogElement>("#capture-film");
+  const video = modal?.querySelector("video");
+  if (modal && video && typeof modal.showModal === "function") {
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-watch-film]")
+      .forEach((link) => {
+        link.setAttribute("aria-haspopup", "dialog");
+        link.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+            return;
+          event.preventDefault();
+          modal.showModal();
+          video.play().catch(() => {
+            // Keep native controls and the direct film link if playback is blocked.
+          });
+        });
+      });
+
+    modal.addEventListener("close", () => video.pause());
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.close();
+    });
+
+    const chapters = Array.from(
+      modal.querySelectorAll<HTMLButtonElement>("[data-start]"),
+    );
+    chapters.forEach((button) => {
+      button.addEventListener("click", () => {
+        video.currentTime = Number(button.dataset.start);
+      });
+    });
+    const showChapter = () => {
+      const current = chapters
+        .filter((button) => Number(button.dataset.start) <= video.currentTime)
+        .at(-1);
+      chapters.forEach((button) => {
+        if (button === current) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      });
+    };
+    showChapter();
+    video.addEventListener("timeupdate", showChapter);
+  }
+</script>
+
+<style>
+  dialog {
+    width: min(90vw, max(40rem, 122vh), 72rem);
+    padding: 0;
+    color: var(--color-text);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 0.7rem;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: rgb(4 6 10 / 90%);
+    backdrop-filter: blur(12px);
+  }
+  :global(html:has(#capture-film[open])) {
+    overflow: hidden;
+  }
+  form,
+  .chapters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1.2rem;
+  }
+  h2 {
+    margin: 0;
+    font: 500 1rem var(--sans);
+    letter-spacing: 0;
+  }
+  span,
+  a {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.76rem;
+  }
+  h2 span {
+    margin-left: 0.7rem;
+  }
+  button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  form button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    margin-right: -0.65rem;
+  }
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--color-background);
+    border-block: 1px solid var(--color-border);
+  }
+  .chapters {
+    gap: 0.6rem;
+    padding-top: 1.2rem;
+  }
+  .chapters button {
+    flex: 1;
+    text-align: left;
+    padding: 0.7rem 0;
+    font-size: 0.85rem;
+    border-top: 2px solid var(--color-border);
+  }
+  .chapters span {
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .chapters [aria-current] {
+    border-color: var(--color-brand);
+  }
+  button:hover,
+  [aria-current] span,
+  a:hover {
+    color: var(--color-brand);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 1.2rem 1rem;
+    text-underline-offset: 0.25rem;
+  }
+  a :global(svg) {
+    width: 0.85rem;
+  }
+  @media (max-height: 43rem) and (orientation: landscape) {
+    dialog {
+      width: 88vw;
+    }
+    video {
+      max-height: 66svh;
+    }
+  }
+  @media (max-width: 44rem) {
+    dialog {
+      width: 94vw;
+    }
+    .chapters {
+      flex-direction: column;
+      gap: 0;
+      padding-top: 0;
+    }
+    .chapters button {
+      flex: auto;
+      width: 100%;
+      border-top-width: 1px;
+    }
+    .chapters span {
+      display: inline-block;
+      margin: 0 1rem 0 0;
+    }
+  }
+</style>

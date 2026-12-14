@@ -21,6 +21,12 @@ The static site and application endpoint are separate deployments:
 
 Do not add a wildcard DNS record. DNS and TLS provisioning can take time.
 
+## Unlisted capture review
+
+The unlinked `/review/` page needs the complete review link. Its fragment stays in the browser and authorizes one of two rendered WebP images through the website media service. The page is marked noindex and the application form is disabled. Anyone with the complete link can view and save the image. Do not post the link in the repository.
+
+The site publisher can PUT only the two approved image digests to `/review/960.webp` and `/review/1536.webp` on the forms host using the existing media upload credential. Portraits stay in the private R2 bucket outside Git. To retire this review, use authenticated DELETE on those paths first, then remove the isolated review route, page and components and redeploy the Worker and Pages. No application settings or Field Notes videos need to change.
+
 ## Resend email setup
 
 Cloudflare's outbound Email Service currently requires the Workers paid plan. The v0 Worker therefore uses Resend's free transactional-email API.

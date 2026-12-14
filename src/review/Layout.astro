@@ -1,0 +1,63 @@
+---
+import "./review.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "aleatory Time Machine — Remembering Presence",
+  description = "A Connecticut-based experiment in preserving meaningful events as spatial memories you can return to.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="robots"
+      content="noindex,nofollow,noarchive,noimageindex,nosnippet"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0D12" />
+    <meta property="og:site_name" content="aleatory Time Machine" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content={new URL("/brand/v1/share.png", Astro.site).href}
+    />
+    <meta
+      property="og:image:alt"
+      content="aleatory Time Machine · Preserving Human Presence"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="/favicon.ico?v=orbital-v1"
+      sizes="16x16 24x24 32x32 48x48"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/brand/v1/micro-on-dark.svg"
+      sizes="any"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/brand/v1/apple-touch-icon.png"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

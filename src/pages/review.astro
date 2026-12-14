@@ -1,0 +1,447 @@
+---
+import CaptureFilm from "../review/CaptureFilm.astro";
+import Icon from "../review/Icon.astro";
+import SocialLinks from "../review/SocialLinks.astro";
+import ApplicationForm from "../components/ApplicationForm.astro";
+import SiteHeader from "../review/SiteHeader.astro";
+import BrandLockup from "../components/BrandLockup.astro";
+import BaseLayout from "../review/Layout.astro";
+import scene from "../../public/splat-viewer/scene.foundry.json";
+const filmBase =
+  import.meta.env.PUBLIC_HOMEPAGE_FILM_BASE ||
+  "https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-orbital-v1";
+const film = `${filmBase}/time-machine-capture-study.mp4`;
+const poster = `${filmBase}/time-machine-capture-study-poster.jpg`;
+const sceneMB = Math.ceil(
+  (scene.model_bytes + scene.static_model_bytes) / 1000000,
+);
+---
+
+<BaseLayout>
+  <div
+    id="review-message"
+    role="status"
+    style="margin: 32vh auto 0; padding: 2rem; max-width: 32rem; text-align: center"
+  >
+    Open the full review link to see this page.
+  </div>
+  <script>
+    const message = document.getElementById("review-message")!;
+    const shell = document.getElementById("top")!;
+    const portrait = document.querySelector<HTMLImageElement>(".portrait img")!;
+    const token = location.hash.slice(1);
+
+    async function openReview() {
+      if (!/^[a-f0-9]{64}$/.test(token)) return;
+      message.textContent = "Loading the playroom…";
+      const width = matchMedia("(max-width: 760px)").matches
+        ? innerWidth * 1.15
+        : Math.min(1242, innerWidth * 0.69);
+      const size = width * devicePixelRatio <= 960 ? 960 : 1536;
+      try {
+        const result = await fetch(
+          `https://forms.rememberingpresence.com/review/${size}.webp`,
+          {
+            headers: { Authorization: "Bearer " + token },
+            redirect: "error",
+            credentials: "omit",
+            cache: "no-store",
+          },
+        );
+        if (!result.ok) throw new Error();
+        portrait.src = URL.createObjectURL(await result.blob());
+        await portrait.decode();
+        message.hidden = true;
+        shell.hidden = false;
+      } catch {
+        message.textContent =
+          "The portrait couldn’t load. Check the review link and try again.";
+      }
+    }
+
+    // Leave the link intact for copying or refreshing after scrolling between sections.
+    document
+      .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
+      .forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const target = document.getElementById(link.hash.slice(1));
+          if (!target) return;
+          event.preventDefault();
+          target.tabIndex = -1;
+          target.focus({ preventScroll: true });
+          target.scrollIntoView();
+        });
+      });
+    window.addEventListener("hashchange", () => location.reload());
+    void openReview();
+  </script>
+
+  <div id="top" class="page-shell" hidden>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Remembering Presence</p>
+          <h1 id="hero-title">We’re building<br />a time machine.</h1>
+          <p class="hero-lede">
+            We capture real moments in three dimensions so you can step back
+            into the room with the people you love.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#spatial-example"
+              ><Icon name="cube" /> Explore a memory</a
+            >
+            <a class="watch-film" href={film} data-watch-film>
+              <span class="play-icon"><Icon name="play" /></span>
+              Watch the film <span class="runtime">00:39</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="portrait">
+          <div class="portrait-art">
+            <img
+              alt="A mother looks up at a child holding a marker, with a baby between them. Points of light trace their faces."
+              width="1536"
+              height="1024"
+              fetchpriority="high"
+            />
+            <svg class="orbits" viewBox="0 0 1536 1024" aria-hidden="true">
+              <g
+                transform="rotate(-25 766 514)"
+                fill="none"
+                stroke="currentColor"
+              >
+                <ellipse cx="766" cy="514" rx="697" ry="285"></ellipse>
+                <ellipse
+                  cx="766"
+                  cy="514"
+                  rx="710"
+                  ry="298"
+                  stroke-dasharray="2 12"></ellipse>
+                <circle cx="89.7" cy="445.1" r="6" fill="var(--color-blue)"
+                ></circle>
+                <circle cx="1071.5" cy="257.8" r="5" fill="var(--color-yellow)"
+                ></circle>
+              </g>
+              <g
+                transform="rotate(28 766 514)"
+                fill="none"
+                stroke="currentColor"
+              >
+                <ellipse cx="766" cy="514" rx="647" ry="333"></ellipse>
+                <circle cx="256.2" cy="309" r="5" fill="var(--color-purple)"
+                ></circle>
+                <circle cx="1347.5" cy="660" r="7" fill="var(--color-green)"
+                ></circle>
+              </g>
+            </svg>
+          </div>
+          <figcaption>The playroom · Stylized capture</figcaption>
+        </figure>
+
+        <a href="#founding" class="program-link"
+          >Founding Captures · Connecticut pilot <Icon name="diagonal" /></a
+        >
+      </section>
+
+      <CaptureFilm film={film} poster={poster} />
+
+      <section
+        id="what-it-is"
+        class="manifesto section-pad"
+        aria-labelledby="manifesto-title"
+      >
+        <div>
+          <p class="section-index">01 / The idea</p>
+          <h2 id="manifesto-title">A memory you can move through.</h2>
+        </div>
+        <div class="manifesto-copy">
+          <p>
+            Think of the way someone leans in when they laugh. Imagine seeing it
+            again from your seat at the table, then moving around to theirs.
+          </p>
+          <p>
+            We combine recordings from several cameras to reconstruct the people
+            and the space around them. You choose the view in your browser. Our
+            goal is to let you revisit these moments in augmented and virtual
+            reality, too.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="spatial-example"
+        class="spatial-example section-pad"
+        aria-labelledby="example-title"
+      >
+        <div class="example-heading">
+          <div>
+            <p class="section-index">Interactive experiment</p>
+            <h2 id="example-title">The playroom</h2>
+          </div>
+          <p>
+            Drag to change your point of view. In this capture, the family moves
+            within a still reconstruction of the room.
+          </p>
+        </div>
+        <div class="splat-stage" data-splat-stage>
+          <div class="splat-placeholder">
+            <div class="scene-still">
+              <img
+                src={poster}
+                width="1920"
+                height="1080"
+                loading="lazy"
+                alt="A family gathered around a small table in a playroom, from the capture study."
+              />
+            </div>
+            <button
+              class="button button-light"
+              type="button"
+              data-load-splat
+              aria-describedby="download"
+            >
+              <Icon name="cube" /> Load interactive scene
+            </button>
+            <p id="download">About {sceneMB} MB plus viewer code</p>
+          </div>
+          <noscript>
+            <style>
+              [data-load-splat],
+              #download {
+                display: none;
+              }
+            </style>
+            <p class="splat-noscript">
+              The interactive viewer requires JavaScript.
+              <a href={film}>Watch the capture film</a>.
+            </p>
+          </noscript>
+        </div>
+        <div class="example-note">
+          <button type="button" class="close-scene" data-close-splat hidden
+            ><Icon name="close" /> Close scene</button
+          >
+          <p>
+            Loading and playback depend on your device and connection. Dynamic
+            capture is experimental and results vary by scene.
+          </p>
+          <a class="text-link" href={film}
+            >Watch the film directly <Icon name="external" /></a
+          >
+        </div>
+      </section>
+
+      <script>
+        const stage = document.querySelector<HTMLElement>("[data-splat-stage]");
+        const placeholder =
+          stage?.querySelector<HTMLElement>(".splat-placeholder");
+        const loadButton =
+          stage?.querySelector<HTMLButtonElement>("[data-load-splat]");
+        const closeButton =
+          document.querySelector<HTMLButtonElement>("[data-close-splat]");
+
+        if (stage && placeholder && loadButton && closeButton) {
+          loadButton.addEventListener("click", () => {
+            const frame = document.createElement("iframe");
+            frame.src = "/splat-viewer/index.html?v=9d0f45a-fsp";
+            frame.title =
+              "Interactive Spatial Memory of a family in a playroom";
+            frame.allow = "fullscreen; xr-spatial-tracking";
+            frame.setAttribute("allowfullscreen", "");
+            stage.replaceChildren(frame);
+            closeButton.hidden = false;
+            frame.focus();
+            stage.scrollIntoView({ block: "center" });
+          });
+
+          closeButton.addEventListener("click", () => {
+            stage.replaceChildren(placeholder);
+            closeButton.hidden = true;
+            loadButton.focus();
+          });
+        }
+      </script>
+
+      <section
+        id="how-it-works"
+        class="process section-pad"
+        aria-labelledby="process-title"
+      >
+        <div class="process-heading">
+          <p class="section-index">02 / The process</p>
+          <h2 id="process-title">How we capture.</h2>
+          <p class="process-test">
+            As you move around the room, does each person still look and move
+            like themselves? That’s how we judge a capture.
+          </p>
+          <a class="watch-film" href={film} data-watch-film>
+            <span class="play-icon"><Icon name="play" /></span> Watch the capture
+            study
+          </a>
+        </div>
+        <ol class="steps">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>Choose a scene</h3><p>
+                Tell us about the people, place, performance, or object you
+                would like to capture.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>Capture from many views</h3><p>
+                We arrange multiple cameras around the scene and guide a capture
+                suited to the subject and setting.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>Reconstruct the scene</h3><p>
+                We use a technique called Gaussian splatting to build a 3D scene
+                from tiny, overlapping patches of color. As you move, the view
+                changes with you.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span>04</span>
+            <div>
+              <h3>Review the result</h3><p>
+                We compare the result with the recordings and discuss what we
+                can deliver. It might be a still scene or, when the capture
+                supports motion, volumetric video.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section
+        id="omnema"
+        class="omnema section-pad"
+        aria-labelledby="omnema-title"
+      >
+        <div>
+          <p class="section-index">Our capture application</p>
+          <h2 id="omnema-title">Omnema</h2>
+        </div>
+        <div class="omnema-copy">
+          <p>
+            Omnema brings available phones together to record synchronized video
+            from multiple angles.
+          </p>
+          <p>
+            We use it to collect different views of the same scene for
+            reconstruction.
+          </p>
+          <a
+            class="button button-dark"
+            href="https://capture.rememberingpresence.com/auto"
+            >Open Omnema <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+
+      <section
+        id="founding"
+        class="founding section-pad"
+        aria-labelledby="founding-title"
+      >
+        <div class="founding-card">
+          <p class="eyebrow">Connecticut · Founding Captures</p>
+          <h2 id="founding-title">Early captures in Connecticut.</h2>
+          <p>
+            We are selecting a small number of scenes for experimental capture
+            sessions. Sessions are free or low-cost while we develop the
+            process. We discuss the scope and possible results individually.
+          </p>
+          <ul>
+            <li>For people in or near Connecticut</li>
+            <li>Designed individually around each scene</li>
+            <li>Results depend on the scene and conditions</li>
+            <li>Feedback is part of the experience</li>
+          </ul>
+          <a class="button button-dark" href="#apply"
+            >Tell us about your scene <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <aside id="memory-dome" class="future-note">
+          <svg
+            class="future-orb"
+            viewBox="0 0 480 246"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            {
+              Array.from({ length: 13 }, (_, i) => (
+                <ellipse
+                  cx="240"
+                  cy="123"
+                  rx="220"
+                  ry="94"
+                  transform={`rotate(${i * 5 - 30} 240 123)`}
+                />
+              ))
+            }
+          </svg>
+          <p class="section-index">A future studio</p>
+          <h3>The Memory Dome</h3>
+          <p>
+            A future portrait studio with cameras arranged around its subjects.
+            The Memory Dome is a longer-term concept and is not currently
+            available for sessions.
+          </p>
+          <span class="status-pill">Future vision</span>
+        </aside>
+      </section>
+
+      <section
+        id="apply"
+        class="apply section-pad"
+        aria-labelledby="apply-title"
+      >
+        <div class="apply-intro">
+          <p class="section-index">03 / Applications</p>
+          <h2 id="apply-title">Tell us about your scene.</h2>
+          <p>
+            Describe what you would like to capture and where in or near
+            Connecticut it would take place.
+          </p>
+          <p class="small-copy">
+            Selected applicants will hear directly from the founder to discuss
+            timing, privacy, practical limits, and what the session could
+            produce.
+          </p>
+        </div>
+        <ApplicationForm preview />
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-signature">
+        <a href="#top" aria-label="aleatory Time Machine, back to top"
+          ><BrandLockup /></a
+        >
+        <div class="aleatory-accent-bar" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <p>Preserving Human Presence</p>
+      <SocialLinks />
+      <p class="footer-meta">
+        An experimental project by <span class="brand-name">aleatory</span> · Connecticut
+        · <a href="/privacy/">Privacy</a>
+      </p>
+    </footer>
+  </div>
+</BaseLayout>

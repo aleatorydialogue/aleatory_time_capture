@@ -1,0 +1,21 @@
+---
+import BrandLockup from "../components/BrandLockup.astro";
+import Icon from "./Icon.astro";
+---
+
+<header class="site-header">
+  <a class="nav-brand" href="#top" aria-label="aleatory Time Machine, home">
+    <BrandLockup />
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="#what-it-is">The idea</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#founding">Founding Captures</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="nav-omnema" href="https://capture.rememberingpresence.com/auto">
+      Omnema <Icon name="external" />
+    </a>
+    <a class="nav-cta" href="#apply">Apply <Icon name="diagonal" /></a>
+  </div>
+</header>

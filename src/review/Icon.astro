@@ -1,0 +1,27 @@
+---
+const paths = {
+  cube: "M12 2 21 7v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10",
+  external: "M5 19 19 5M6 5h13v13",
+  diagonal: "m5 5 14 14M6 19h13V6",
+  play: "m7 4 13 8-13 8Z",
+  close: "M5 5l14 14M5 19 19 5",
+};
+interface Props {
+  name: keyof typeof paths;
+}
+const { name } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill={name === "play" ? "currentColor" : "none"}
+  stroke="currentColor"
+  stroke-width="1.55"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d={paths[name]}></path>
+</svg>
