@@ -133,10 +133,6 @@ textarea {
   border-radius: 99px;
   gap: 0.85rem;
 }
-.nav-cta:hover {
-  background: var(--color-surface-alt);
-  border-color: var(--color-text);
-}
 
 .hero {
   position: relative;
@@ -262,10 +258,6 @@ h2 {
 .play-icon svg {
   width: 1em;
 }
-.watch-film:hover .play-icon {
-  color: var(--color-brand);
-  border-color: currentColor;
-}
 .runtime {
   font-size: 0.82em;
   color: var(--color-text-muted);
@@ -305,17 +297,33 @@ h2 {
   stroke: none;
 }
 
-/* Only the orbital tracing turns as the portrait leaves the viewport. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .orbits {
-      animation: trace-orbit linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
+/* One glint on the upper arc, arriving at the existing gold marker. */
+.orbit-glint {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: path("M0 0 L1 1")) {
+    .orbit-glint {
+      offset-path: path("M669 231.8 A697 285 0 0 1 1071.5 257.8");
+      offset-anchor: 0 0;
+      animation: settle 3.6s 350ms;
     }
-    @keyframes trace-orbit {
-      to {
-        rotate: -7deg;
+    @keyframes settle {
+      0% {
+        offset-distance: 0%;
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.33, 0.15, 0.48, 1);
+      }
+      24% {
+        opacity: 0.78;
+      }
+      78% {
+        offset-distance: 100%;
+        opacity: 1;
+      }
+      100% {
+        offset-distance: 100%;
+        opacity: 0;
       }
     }
   }
@@ -415,9 +423,6 @@ h2 {
   border-radius: 99rem;
   cursor: pointer;
   flex: none;
-}
-.close-scene:hover {
-  border-color: currentColor;
 }
 .example-note p {
   color: var(--color-text-muted);
@@ -860,22 +865,68 @@ footer > p {
   text-transform: lowercase;
 }
 
-.button-light:hover:not(:disabled),
-.founding-card > .button:hover,
-.application-form .button:hover:not(:disabled) {
-  background: var(--color-primary-action-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+/* Light stays close to the controls. Only the play ring lights up on film links. */
+.button:not(:disabled),
+.nav-cta,
+.watch-film,
+.close-scene {
+  -webkit-tap-highlight-color: transparent;
+  --action-glow:
+    0 0 0 1px color-mix(in srgb, var(--color-blue) 20%, transparent),
+    0 0 24px -3px color-mix(in srgb, var(--color-blue) 26%, transparent);
 }
-.omnema .button-dark:hover {
-  background: var(--color-secondary-action-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+@media (prefers-reduced-motion: no-preference) {
+  .button:not(:disabled),
+  .play-icon,
+  .nav-cta,
+  .close-scene {
+    transition:
+      background-color 320ms ease-out,
+      color 240ms ease-out,
+      border-color 240ms ease-out,
+      box-shadow 420ms ease-out;
+  }
 }
-
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+@media (hover: hover) {
+  .button-light:hover:not(:disabled),
+  .founding-card > .button:hover {
+    background-color: var(--color-primary-action-hover);
+  }
+  .omnema .button-dark:hover {
+    background-color: var(--color-secondary-action-hover);
+  }
+  .nav-cta:hover {
+    background-color: var(--color-surface-alt);
+    border-color: var(--color-text);
+  }
+  .close-scene:hover {
+    border-color: currentColor;
+  }
+  .watch-film:hover .play-icon {
+    color: var(--color-brand);
+    border-color: currentColor;
+  }
+  .button:hover:not(:disabled),
+  .nav-cta:hover,
+  .close-scene:hover,
+  .watch-film:hover .play-icon {
+    box-shadow: var(--action-glow);
+  }
+  a:hover:not(.button, .watch-film, .nav-cta) {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+:is(.button, .nav-cta, .close-scene):focus-visible,
+.watch-film:focus-visible .play-icon {
+  box-shadow: var(--action-glow);
+}
+:is(.button:not(:disabled), .nav-cta, .close-scene):is(:active, [data-pressed]),
+.watch-film:is(:active, [data-pressed]) .play-icon {
+  box-shadow:
+    inset 0 0 10px color-mix(in srgb, var(--color-text) 26%, transparent),
+    0 0 14px color-mix(in srgb, var(--color-blue) 32%, transparent);
+  transition-duration: 0s;
 }
 .text-link:hover,
 .footer-meta a:hover {

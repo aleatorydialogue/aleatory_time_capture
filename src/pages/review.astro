@@ -59,6 +59,21 @@ const sceneMB = Math.ceil(
       }
     }
 
+    // Touch browsers may defer :active until release. Leave scroll gestures native.
+    document
+      .querySelectorAll<HTMLElement>(
+        ".button:not(:disabled), .nav-cta, .watch-film, .close-scene",
+      )
+      .forEach((control) => {
+        control.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "touch" && event.isPrimary)
+            control.dataset.pressed = "";
+        });
+        const release = () => delete control.dataset.pressed;
+        control.addEventListener("pointerup", release);
+        control.addEventListener("pointercancel", release);
+      });
+
     // Leave the link intact for copying or refreshing after scrolling between sections.
     document
       .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
@@ -109,6 +124,23 @@ const sceneMB = Math.ceil(
               fetchpriority="high"
             />
             <svg class="orbits" viewBox="0 0 1536 1024" aria-hidden="true">
+              <defs>
+                <radialGradient id="orbit-light">
+                  <stop stop-color="var(--color-text)" stop-opacity=".8"></stop>
+                  <stop
+                    offset=".2"
+                    stop-color="var(--color-text)"
+                    stop-opacity=".23"></stop>
+                  <stop
+                    offset=".5"
+                    stop-color="var(--color-yellow)"
+                    stop-opacity=".07"></stop>
+                  <stop
+                    offset="1"
+                    stop-color="var(--color-yellow)"
+                    stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
               <g
                 transform="rotate(-25 766 514)"
                 fill="none"
@@ -125,6 +157,11 @@ const sceneMB = Math.ceil(
                 ></circle>
                 <circle cx="1071.5" cy="257.8" r="5" fill="var(--color-yellow)"
                 ></circle>
+                <g class="orbit-glint" stroke="none" fill="url(#orbit-light)">
+                  <circle r="32"></circle>
+                  <ellipse rx="76" ry="2.2"></ellipse>
+                  <circle r="3.8" fill="var(--color-text)"></circle>
+                </g>
               </g>
               <g
                 transform="rotate(28 766 514)"
