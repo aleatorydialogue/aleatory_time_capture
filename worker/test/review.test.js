@@ -65,14 +65,6 @@ test("approved portraits have public read-only URLs", async () => {
       "autumn-1536",
       "7bdc41f145127c5ded294f10c568789659eb08ec688f5c0a37a8d41c2ede1b2d",
     ],
-    [
-      "playroom-960",
-      "0d0f84ef4c6adcb59e3c90405bdd1bbc7504546f1909d6be0aa3e0547079df5a",
-    ],
-    [
-      "playroom-1536",
-      "536d2afbffc69ce5e8379ce25e6a2ea85c90c4d16f194163cf359eaf8ed41956",
-    ],
   ]);
   for (const [name, hash] of files) {
     const route = origin + "/portraits/" + name + ".webp";
@@ -99,9 +91,7 @@ test("approved portraits have public read-only URLs", async () => {
       });
       assert.equal((await review(req, media)).status, 405);
     }
-    const privateRequest = new Request(
-      origin + "/review/" + name.replace("playroom-", "") + ".webp",
-    );
+    const privateRequest = new Request(origin + "/review/" + name + ".webp");
     assert.equal((await review(privateRequest, media)).status, 404);
     for (const method of ["PUT", "DELETE"]) {
       const request = new Request(privateRequest.url, { method });
@@ -118,6 +108,8 @@ test("approved portraits have public read-only URLs", async () => {
   }
   for (const path of [
     "/portraits/",
+    "/portraits/playroom-960.webp",
+    "/portraits/playroom-1536.webp",
     "/portraits/playroom-1280.webp",
     "/portraits/another-960.webp",
     "/portraits/autumn-1280.webp",

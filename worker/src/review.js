@@ -17,8 +17,6 @@ const images = new Map([
 const published = new Map([
   ["/portraits/autumn-960.webp", smallAutumn],
   ["/portraits/autumn-1536.webp", largeAutumn],
-  ["/portraits/playroom-960.webp", smallPlayroom],
-  ["/portraits/playroom-1536.webp", largePlayroom],
 ]);
 const linkDigest =
   "3fab09ea5e84088aa0d80890a9ffbbbc253ac64dadd3afd3dcade1a88ecf62f5";

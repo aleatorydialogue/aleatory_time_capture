@@ -1,10 +1,11 @@
 ---
 interface Props {
+  alt: string;
   src?: string;
   srcset?: string;
   sizes?: string;
 }
-const { src, srcset, sizes } = Astro.props;
+const { alt, src, srcset, sizes } = Astro.props;
 
 // Start each point on its own ellipse. The end coordinates are the still artwork.
 const orbits = [
@@ -57,7 +58,7 @@ const orbits = [
     src={src}
     srcset={srcset}
     sizes={sizes}
-    alt="A mother looks up at a child holding a marker, with a baby between them. Points of light trace their faces."
+    alt={alt}
     width="1536"
     height="1024"
     fetchpriority="high"
