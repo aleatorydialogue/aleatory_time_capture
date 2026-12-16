@@ -3,12 +3,20 @@ const smallPlayroom =
   "0d0f84ef4c6adcb59e3c90405bdd1bbc7504546f1909d6be0aa3e0547079df5a";
 const largePlayroom =
   "536d2afbffc69ce5e8379ce25e6a2ea85c90c4d16f194163cf359eaf8ed41956";
+const smallAutumn =
+  "ec636431def4c45e10831816318c0e5b8154d6dd76ea41cc05014a71acc20f0c";
+const largeAutumn =
+  "7bdc41f145127c5ded294f10c568789659eb08ec688f5c0a37a8d41c2ede1b2d";
 const images = new Map([
+  ["/review/autumn-960.webp", smallAutumn],
+  ["/review/autumn-1536.webp", largeAutumn],
   ["/review/960.webp", smallPlayroom],
   ["/review/1536.webp", largePlayroom],
 ]);
 // Public reads are pinned to this artwork, independently of future reviews.
 const published = new Map([
+  ["/portraits/autumn-960.webp", smallAutumn],
+  ["/portraits/autumn-1536.webp", largeAutumn],
   ["/portraits/playroom-960.webp", smallPlayroom],
   ["/portraits/playroom-1536.webp", largePlayroom],
 ]);
