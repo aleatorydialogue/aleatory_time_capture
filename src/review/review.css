@@ -275,65 +275,6 @@ h2 {
   pointer-events: none;
   mix-blend-mode: screen;
 }
-.portrait-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.orbits {
-  position: absolute;
-  transform: scale(0.9, 1);
-  inset: 0;
-  color: var(--aleatory-silver);
-  stroke-width: 1.2;
-}
-.orbits ellipse {
-  stroke-opacity: 0.32;
-}
-.orbits g + g ellipse {
-  stroke-opacity: 0.2;
-}
-/* SVG translations keep the resting composition without a motion path. */
-.orbit-glint {
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (offset-path: path("M0 0 L1 1")) {
-    .orbit-point {
-      transform: none;
-      offset-path: var(--arc);
-      offset-anchor: 0 0;
-      offset-distance: 100%;
-      animation: settle 2.4s cubic-bezier(0.33, 0.15, 0.48, 1) var(--delay)
-        backwards;
-    }
-    .orbit-glint {
-      animation: glint 2.4s ease-in-out var(--delay);
-    }
-    @keyframes settle {
-      from {
-        offset-distance: 0%;
-        opacity: 0;
-      }
-      18% {
-        opacity: 1;
-      }
-      to {
-        offset-distance: 100%;
-      }
-    }
-    @keyframes glint {
-      0%,
-      92%,
-      100% {
-        opacity: 0;
-      }
-      30% {
-        opacity: 0.76;
-      }
-    }
-  }
-}
 .program-link,
 .portrait figcaption {
   position: absolute;

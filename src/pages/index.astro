@@ -1,4 +1,7 @@
 ---
+import CapturePortrait from "../components/CapturePortrait.astro";
+import CaptureFilm from "../components/CaptureFilm.astro";
+import Icon from "../components/Icon.astro";
 import ApplicationForm from "../components/ApplicationForm.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import BrandLockup from "../components/BrandLockup.astro";
@@ -9,6 +12,7 @@ const filmBase =
   "https://github.com/aleatorydialogue/aleatory_time_capture/releases/download/homepage-film-orbital-v1";
 const film = `${filmBase}/time-machine-capture-study.mp4`;
 const poster = `${filmBase}/time-machine-capture-study-poster.jpg`;
+const portraitBase = "https://forms.rememberingpresence.com/portraits/playroom";
 const sceneMB = Math.ceil(
   (scene.model_bytes + scene.static_model_bytes) / 1000000,
 );
@@ -41,38 +45,48 @@ const sceneMB = Math.ceil(
           </p>
         </div>
 
-        <figure class="hero-film">
-          <video
-            data-hero-video
-            controls
-            loop
-            muted
-            playsinline
-            preload="metadata"
-            poster={poster}
-            aria-describedby="hero-film-caption"
-          >
-            <source src={film} type="video/mp4" />
-            Your browser does not support embedded video. You can
-            <a href={film}>watch the capture study directly</a>.
-          </video>
-          <figcaption id="hero-film-caption">
-            <span>Capture study · 00:39</span>
-            <a href={film}>Watch the film directly</a>
+        <figure class="hero-portrait">
+          <CapturePortrait
+            src={`${portraitBase}-1536.webp`}
+            srcset={`${portraitBase}-960.webp 960w, ${portraitBase}-1536.webp 1536w`}
+            sizes="(max-width: 900px) min(115vw, 42rem), min(62vw, 990px)"
+          />
+          <figcaption>
+            <a class="watch-film" href={film} data-watch-film>
+              <span class="play-icon"><Icon name="play" /></span>
+              Watch the film <span class="runtime">00:39</span>
+            </a>
           </figcaption>
         </figure>
       </section>
 
-      <script is:inline>
-        const heroVideo = document.querySelector("[data-hero-video]");
-        const reducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
+      <CaptureFilm film={film} poster={poster} />
+      <script>
+        // Start the orbits when the portrait arrives, even on a slow connection.
+        const art = document.querySelector<HTMLElement>(
+          ".hero-portrait .portrait-art",
         );
-
-        if (heroVideo instanceof HTMLVideoElement && !reducedMotion.matches) {
-          heroVideo.play().catch(() => {
-            // The poster and native play control remain available if blocked.
-          });
+        const image = art?.querySelector("img");
+        const video = document.querySelector<HTMLVideoElement>(
+          "#capture-film video",
+        );
+        if (art && image && video) {
+          const showPortrait = () => {
+            delete art.dataset.loading;
+            if (!image.naturalWidth) {
+              art.dataset.fallback = "";
+              image.alt = "A frame from the playroom capture study";
+              image.removeAttribute("srcset");
+              image.src = video.poster;
+            }
+          };
+          if (image.complete) {
+            showPortrait();
+          } else {
+            art.dataset.loading = "";
+            image.addEventListener("load", showPortrait, { once: true });
+            image.addEventListener("error", showPortrait, { once: true });
+          }
         }
       </script>
 
