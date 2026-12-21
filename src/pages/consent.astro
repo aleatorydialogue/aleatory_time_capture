@@ -1,0 +1,247 @@
+---
+import "../styles/brand-v1.css";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import BrandLockup from "../components/BrandLockup.astro";
+
+// A non-collecting review copy. The capture host owns signing and policy versions.
+const terms = {
+  version: "2026-12-21.1",
+  title: "Consent to capture",
+  company: "aleatory Time Machine · Remembering Presence",
+  captureLabel: "Allow capture",
+  capture:
+    "I allow Aleatory and this session’s camera operators to record my image, movement and voice, and use the recording to make and privately share a 3D memory with the organizer and participants.",
+  publicLabel: "Allow public use",
+  public:
+    "I also allow Aleatory to edit and share my likeness and voice in footage and 3D visualizations for public displays, demos, websites, social media and marketing worldwide, without payment.",
+  sign: "I’m 18 or older and signing for myself. By typing my full name and tapping Sign, I electronically sign only the choices I’ve turned on for this session.",
+  privacy: [
+    "You can decline. The operators must keep you out of camera and microphone range if you don’t sign. Tell them to stop if you change your mind.",
+    "Aleatory and its service providers may upload, store and process this session’s photos, video and audio. Software may estimate face and body shape and track movement to reconstruct the scene. This permission excludes biometric identification, voiceprints and unrelated AI training.",
+    "Public use is optional. Leaving it off keeps your recording and likeness out of public displays and marketing. This form doesn’t authorize using your signature name, a testimonial or an endorsement.",
+    "We keep your name, session, choices, time and these terms to document permission. Cloudflare processes the connection. Recordings and results may be kept for later reconstruction and delivery. There is no scheduled deletion date.",
+    "You can withdraw either permission for future use with your receipt code or contact us for changes, access or deletion. Withdrawal can’t recall copies already distributed by others. Keep your code private.",
+  ],
+  contact: "aleatorydialogue@gmail.com",
+  confirm:
+    "I’ve accounted for everyone who could be seen or heard. Each person has signed here or is signing on another participating phone. I’ll keep anyone else out of view and earshot.",
+  cadenceConfirm:
+    "Everyone who could be seen or heard has signed for this event. I’ll stop if anyone else enters.",
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>Consent to capture · Remembering Presence</title>
+  </head>
+  <body>
+    <main>
+      <div class="brand"><BrandLockup /></div>
+      <h1>{terms.title}</h1>
+      <p class="notice" role="status">
+        <strong>Preview only</strong> · Signing is unavailable. No choices are saved.
+        Do not record.
+      </p>
+      <label>
+        <span
+          ><strong>{terms.captureLabel}</strong>
+          <small>Required to take part</small></span
+        >
+        <input
+          id="capture"
+          role="switch"
+          aria-label={terms.captureLabel}
+          type="checkbox"
+          autocomplete="off"
+        />
+        <span>{terms.capture}</span>
+      </label>
+      <label>
+        <span><strong>{terms.publicLabel}</strong> <small>Optional</small></span
+        >
+        <input
+          id="publish"
+          role="switch"
+          aria-label={terms.publicLabel}
+          type="checkbox"
+          disabled
+          autocomplete="off"
+        />
+        <span>{terms.public}</span>
+      </label>
+      <p class="fine">{terms.sign}</p>
+      <details>
+        <summary>Terms, privacy & withdrawal</summary>
+        {terms.privacy.map((text) => <p>{text}</p>)}
+        <p>
+          <a href={`mailto:${terms.contact}`}>{terms.contact}</a> · v{
+            terms.version
+          }
+        </p>
+      </details>
+      <button type="button" disabled>Signing unavailable</button>
+      <button type="button" class="decline">I don’t consent</button>
+    </main>
+    <script>
+      const capture = document.querySelector<HTMLInputElement>("#capture")!;
+      const publish = document.querySelector<HTMLInputElement>("#publish")!;
+      const notice = document.querySelector<HTMLElement>(".notice")!;
+      function refresh() {
+        if (!capture.checked) publish.checked = false;
+        publish.disabled = !capture.checked;
+        const outcome = !capture.checked
+          ? "No capture"
+          : publish.checked
+            ? "Capture and public use"
+            : "Capture only";
+        notice.textContent =
+          "Preview only · " +
+          outcome +
+          ". Nothing is signed or saved. Do not record.";
+      }
+      capture.addEventListener("change", refresh);
+      publish.addEventListener("change", refresh);
+      document.querySelector(".decline")!.addEventListener("click", () => {
+        capture.checked = false;
+        refresh();
+      });
+      // Only a healthy signing service can take over. Never forward query strings,
+      // personal data, local preview choices or arbitrary fragment content.
+      const form = "https://capture.rememberingpresence.com/consent";
+      fetch("https://capture.rememberingpresence.com/api/consent", {
+        credentials: "omit",
+        cache: "no-store",
+        redirect: "error",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(5000),
+      })
+        .then(async (response) => {
+          if (response.ok && (await response.json()).ok === true) {
+            location.replace(
+              form + (location.hash === "#withdraw" ? "#withdraw" : ""),
+            );
+          }
+        })
+        .catch(() => {
+          /* Keep the preview available while signing is offline. */
+        });
+    </script>
+  </body>
+</html>
+<style>
+  main {
+    width: min(100%, 31rem);
+    margin: auto;
+    padding: clamp(1.2rem, 4vw, 2rem);
+    color: #f6f4ef;
+    line-height: 1.48;
+  }
+  .brand {
+    width: 10rem;
+  }
+  h1 {
+    font: 400 clamp(2.4rem, 9vw, 3.15rem)/1.05 var(--serif);
+    margin: 1.3rem 0 0.75rem;
+    letter-spacing: -0.03em;
+  }
+  .notice {
+    font-size: 0.91rem;
+    color: #f1dc93;
+    background: #242116;
+    padding: 0.85rem 1rem;
+    border: 1px solid #514828;
+    border-radius: 0.75rem;
+  }
+  label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    padding: 1rem 0;
+    border-top: 1px solid #353943;
+    cursor: pointer;
+  }
+  small,
+  summary,
+  a {
+    color: #75caff;
+  }
+  small {
+    margin-left: 0.3rem;
+    font-size: 0.78rem;
+    display: inline-block;
+  }
+  label span:last-child,
+  .fine,
+  details {
+    grid-column: 1/-1;
+    color: #c6cad3;
+    font-size: 0.91rem;
+  }
+  .fine {
+    font-size: 0.84rem;
+  }
+  input {
+    appearance: none;
+    display: flex;
+    width: 3.1rem;
+    height: 1.85rem;
+    padding: 3px;
+    align-items: center;
+    border-radius: 2rem;
+    border: 1px solid #8791a4;
+    background: #343b49;
+    cursor: pointer;
+  }
+  input::after {
+    content: "";
+    width: 1.28rem;
+    height: 1.28rem;
+    background: white;
+    border-radius: 50%;
+  }
+  input:checked {
+    justify-content: flex-end;
+    background: #46e389;
+    border-color: #46e389;
+  }
+  input:checked::after {
+    background: #0b1b12;
+  }
+  input:disabled {
+    opacity: 0.5;
+  }
+  summary {
+    cursor: pointer;
+    padding: 0.5rem 0;
+  }
+  button {
+    border: 0;
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 0.8rem;
+    font-weight: 600;
+  }
+  button:disabled {
+    margin-top: 0.5rem;
+    background: #385c71;
+    color: #d5deed;
+  }
+  .decline {
+    background: none;
+    color: inherit;
+    font-weight: 400;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid #46e389;
+    outline-offset: 4px;
+  }
+</style>
