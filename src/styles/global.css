@@ -436,7 +436,7 @@ h1 {
   align-items: center;
 }
 .example-heading h2 {
-  max-width: 8ch;
+  max-width: 9ch;
   margin: 1.4rem 0;
   font-family: var(--serif);
   font-size: clamp(3rem, 5.5vw, 5.8rem);
@@ -473,24 +473,27 @@ h1 {
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  overflow: hidden;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: clamp(0.85rem, 3vw, 2.25rem);
   background: var(--color-surface-alt);
 }
-.splat-emblem {
-  width: clamp(4rem, 13vw, 9rem);
-  max-height: 40%;
-  height: auto;
+.splat-poster,
+.splat-placeholder::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.splat-placeholder > p {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.63rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.splat-placeholder::after {
+  content: "";
+  background: linear-gradient(transparent 57%, rgb(0 0 0 / 58%));
+  pointer-events: none;
+}
+.splat-placeholder button {
+  position: relative;
+  z-index: 1;
 }
 .splat-noscript {
   position: absolute;

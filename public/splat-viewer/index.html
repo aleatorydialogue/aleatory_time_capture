@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
     <head>
-        <title>Foundry Viewer</title>
+        <title>Balloon toss · aleatory Time Machine</title>
         <meta charset="UTF-8" />
         <meta
             name="viewport"
@@ -21,6 +21,25 @@
                 height: 100%;
                 margin: 0;
                 overflow: hidden;
+            }
+            .return-camera {
+                position: absolute;
+                right: 16px;
+                top: 16px;
+                z-index: 49;
+                font: 500 14px system-ui;
+                border: 1px solid #ffffff40;
+                background: #171b24dd;
+                color: #fff;
+                padding: 9px 14px;
+                border-radius: 12px;
+                cursor: pointer;
+            }
+            .return-camera:hover, .return-camera:focus-visible { background: #283648; }
+            .return-camera:focus-visible { outline: 2px solid #47b9f8; }
+            @media(max-width: 520px) {
+                .return-camera { right: 8px; top: 8px; }
+                .foundry-panel { left: 8px !important; top: 8px !important; }
             }
         </style>
 
@@ -53,8 +72,8 @@
             const skyboxUrl = url.searchParams.get('skybox') ?? bootstrap.skyboxUrl ?? null;
             const collisionUrl =
                 url.searchParams.get('collision') ?? url.searchParams.get('voxel') ?? bootstrap.collisionUrl ?? null;
-            const settingsUrl = url.searchParams.get('settings') ?? bootstrap.settingsUrl ?? './settings.json?v=9d0f45a-fsp';
-            const contentUrl = url.searchParams.get('content') ?? bootstrap.contentUrl ?? './scene.foundry.json?v=9d0f45a-fsp';
+            const settingsUrl = url.searchParams.get('settings') ?? bootstrap.settingsUrl ?? './settings.json?v=balloon-v1';
+            const contentUrl = url.searchParams.get('content') ?? bootstrap.contentUrl ?? './scene.foundry.json?v=balloon-v1';
             // the bootstrap's alone: a url param would let a link run any wasm in this origin
             const gsafDecoderUrl = bootstrap.gsafDecoderUrl ?? null;
 
@@ -126,7 +145,7 @@
     <body>
         <!-- Application Script -->
         <script type="module">
-            import { createViewer } from './index.js?v=9d0f45a-fsp';
+            import { createViewer } from './index.js?v=balloon-v1';
 
             const { options, settings } = window.sse;
 
@@ -144,8 +163,31 @@
                 }
                 message.textContent = 'Unable to display Foundry scene: ' + error.message;
             };
+            // Keep the stage clear on the first visit. The keyboard icon still opens help.
+            try {
+                if (localStorage.getItem('controlsPanelOpen') === null) {
+                    localStorage.setItem('controlsPanelOpen', 'false');
+                }
+            } catch { /* Storage is optional in an iframe. */ }
             createViewer({ container: document.body, settings, ...options })
-                .then((viewer) => viewer.events.on('foundry:error', showError))
+                .then((viewer) => {
+                    viewer.events.on('foundry:error', showError);
+                    const offerOrbit = () => {
+                        if (new URL(location.href).searchParams.has('content')) return;
+                        viewer.state.cameraMode = 'orbit';
+                        const reset = document.createElement('button');
+                        reset.type = 'button';
+                        reset.className = 'return-camera';
+                        reset.textContent = 'Reset view';
+                        reset.addEventListener('click', () => {
+                            viewer.state.cameraMode = 'orbit';
+                            viewer.resetCamera();
+                        });
+                        document.body.append(reset);
+                    };
+                    if (viewer.state.loaded) offerOrbit();
+                    else viewer.events.once('loaded:changed', offerOrbit);
+                })
                 .catch(showError);
         </script>
     </body>

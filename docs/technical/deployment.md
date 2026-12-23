@@ -21,9 +21,13 @@ The static site and application endpoint are separate deployments:
 
 Do not add a wildcard DNS record. DNS and TLS provisioning can take time.
 
+## Interactive example
+
+The Pages workflow runs `bash scripts/stage-balloon.sh` before the Astro build. Run it locally from the repository root before previewing the scene. The script retrieves the approved living room release and checks every file before staging it. A missing or changed file stops the deployment. The site serves these files from its own domain. No application endpoint deployment is needed. See [the viewer integration guide](../../public/splat-viewer/INTEGRATION.md) for testing and rollback.
+
 ## Homepage portrait and unlisted capture review
 
-The public homepage uses two approved autumn portraits at `/portraits/autumn-960.webp` and `/portraits/autumn-1536.webp` on the forms host. These read-only routes are pinned to the exact rendered WebPs. Anyone can view and save them. They are cached for ten minutes. The playroom film, interactive example and private review keep their original subjects.
+The public homepage uses two approved autumn portraits at `/portraits/autumn-960.webp` and `/portraits/autumn-1536.webp` on the forms host. These read-only routes are pinned to the exact rendered WebPs. Anyone can view and save them. They are cached for ten minutes. The playroom film and private review keep their original subjects. The interactive example shows a separate living room balloon toss.
 
 The unlinked `/review/` page uses the playroom portrait. Its fragment authorizes image reads from `/review/960.webp` and `/review/1536.webp` on the forms host. The review is marked noindex and the application form is disabled. Do not post the link in the repository.
 

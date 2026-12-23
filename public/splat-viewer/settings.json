@@ -2,22 +2,22 @@
   "camera": {
     "startAnim": "none",
     "position": [
+      0,
       1.6,
-      1.65,
-      -2.6
-    ],
-    "target": [
-      -0.1,
-      1.1,
       0
     ],
-    "fov": 70
+    "target": [
+      0.1,
+      1.31,
+      -2.23
+    ],
+    "fov": 89
   },
   "background": {
     "color": [
-      0,
-      0,
-      0
+      0.03,
+      0.035,
+      0.04
     ]
   },
   "animTracks": []

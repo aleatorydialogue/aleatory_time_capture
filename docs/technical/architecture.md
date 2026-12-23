@@ -64,9 +64,9 @@ Exact scripts and CI configuration should be defined with scaffolding rather tha
 - Supported browser and device matrix
 - Performance budgets based on real assets
 
-## Current interactive example (2026-11-02)
+## Current interactive example (2026-12-23)
 
-The founder requested publication of the mobile hybrid scene using the supplied Hugging Face assets. The homepage's click-to-load iframe serves the Foundry Viewer build from `public/splat-viewer/`. The application and scene/settings JSON are static GitHub Pages assets. The compressed dynamic FSP and static PLY files remain on Hugging Face (`aleatorydialogue/stmodels`); they are not committed here. Total scene transfer is 93,559,033 bytes (about 94 MB), before viewer code. The homepage derives this figure from the manifest.
+The homepage presents a still from a six-second living room reconstruction. The visitor can watch the same moment as a silent video or open the interactive Foundry Viewer in a click-to-load iframe. The Pages build stages the four rendered assets from the approved release. They are downloadable from the public site and excluded from Git. The scene and settings JSON live beside the application in `public/splat-viewer/`. The homepage derives the download estimate from the manifest. The two scene files total 35,504,289 bytes before viewer code.
 
 The iframe allows `fullscreen; xr-spatial-tracking`. WebGPU is preferred, with the viewer's WebGL fallback available. HTTPS and a compatible device/browser are required for XR; no headset compatibility claim is made. No model request is initiated until the visitor chooses to load the scene. Loading reports each asset's downloaded bytes and percentage, followed by preparation status. The scene configuration retains the registration transform and the original asset byte counts.
 
