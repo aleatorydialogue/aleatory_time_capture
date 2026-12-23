@@ -17,14 +17,108 @@ const form = "https://capture.rememberingpresence.com/consent";
     <meta name="theme-color" content="#0b0d12" />
     <title>Consent to capture · Aleatory LLC</title>
     <script is:inline define:vars={{ form }}>
-      // Keep all personal details and signatures on the capture host.
-      location.replace(
-        form + (location.hash === "#withdraw" ? "#withdraw" : ""),
-      );
+      // A normal visit and a withdrawal keep the existing top-level flow.
+      // A QR is never put into a navigation, a query, a log or browser storage.
+      let current;
+      function openGroup() {
+        current?.abort();
+        current = new AbortController();
+        const { signal } = current;
+        let fragment = location.hash;
+        const previous = history.state?.cadence;
+        if ((!fragment && !previous) || fragment === "#withdraw") {
+          location.replace(form + (fragment === "#withdraw" ? fragment : ""));
+        } else {
+          history.replaceState({ cadence: "opening" }, "", location.pathname);
+          document.documentElement.dataset.cadence = "opening";
+          let token = /^#cadence=[a-zA-Z0-9_-]{43}$/.test(fragment)
+            ? fragment.slice(9)
+            : null;
+          const resume = !fragment && /^[0-9a-f]{64}$/.test(previous || "");
+          fragment = "";
+          const origin = new URL(form).origin;
+          async function mount() {
+            document.getElementById("organizer")?.remove();
+            const message = document.getElementById("invitation-note");
+            message.textContent = "Opening the organizer’s form…";
+            const frame = document
+              .getElementById("organizer-template")
+              .content.firstElementChild.cloneNode(true);
+            const fail = () => {
+              token = null;
+              frame.remove();
+              message.textContent =
+                "This invitation could not open. Scan the organizer QR code again or ask for a new one.";
+            };
+            if (window.top !== window || (!token && !resume)) return fail();
+            try {
+              // A non-secret marker lets a reload find this group's separate
+              // phone proof. The marker alone can never claim or resume it.
+              let marker = previous;
+              if (token) {
+                const hash = await crypto.subtle.digest(
+                  "SHA-256",
+                  new TextEncoder().encode(token),
+                );
+                marker = Array.from(new Uint8Array(hash), (n) =>
+                  n.toString(16).padStart(2, "0"),
+                ).join("");
+              }
+              if (signal.aborted) return;
+              history.replaceState({ cadence: marker }, "", location.pathname);
+              const timer = setTimeout(fail, 20000);
+              signal.addEventListener("abort", () => clearTimeout(timer), {
+                once: true,
+              });
+              window.addEventListener(
+                "message",
+                (event) => {
+                  if (
+                    event.origin !== origin ||
+                    event.source !== frame.contentWindow ||
+                    !frame.isConnected
+                  )
+                    return;
+                  if (event.data === "cadence:ready") {
+                    frame.contentWindow.postMessage(
+                      { type: "cadence:invite", marker, token },
+                      origin,
+                    );
+                  } else if (event.data === "cadence:received") {
+                    clearTimeout(timer);
+                    token = null;
+                    document.documentElement.dataset.cadence = "active";
+                  }
+                },
+                { signal },
+              );
+              frame.src = form + "/cadence";
+              document.body.appendChild(frame);
+            } catch {
+              if (!signal.aborted) fail();
+            }
+          }
+          if (document.readyState === "loading") {
+            window.addEventListener("DOMContentLoaded", mount, {
+              once: true,
+              signal,
+            });
+          } else {
+            void mount();
+          }
+        }
+      }
+      // A scanner may reuse this tab. Never leave the last group's form
+      // active across a new scan or back/forward history navigation.
+      window.addEventListener("popstate", openGroup);
+      window.addEventListener("hashchange", () => {
+        if (location.hash) openGroup();
+      });
+      openGroup();
     </script>
   </head>
   <body>
-    <main>
+    <main id="regular">
       <div class="brand"><BrandLockup /></div>
       <h1>Consent to capture</h1>
       <p>Aleatory LLC · Remembering Presence</p>
@@ -39,10 +133,42 @@ const form = "https://capture.rememberingpresence.com/consent";
         JavaScript to sign.
       </p>
     </main>
+    <main id="invitation">
+      <div class="brand"><BrandLockup /></div>
+      <h1>Consent to capture</h1>
+      <p id="invitation-note" role="status">Opening the organizer’s form…</p>
+      <a href={form + "#withdraw"}>Withdraw permission</a>
+    </main>
+    <template id="organizer-template"
+      ><iframe
+        id="organizer"
+        title="Cadence group consent"
+        referrerpolicy="no-referrer"
+        allow="camera 'none'; microphone 'none'"
+        sandbox="allow-scripts allow-forms allow-same-origin allow-downloads"
+      ></iframe></template
+    >
   </body>
 </html>
 
 <style>
+  #invitation,
+  #organizer,
+  :global(html[data-cadence]) #regular {
+    display: none;
+  }
+  :global(html[data-cadence="opening"]) #invitation {
+    display: block;
+  }
+  :global(html[data-cadence="active"]) #organizer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #0b0d12;
+  }
   main {
     width: min(100%, 31rem);
     margin: auto;
