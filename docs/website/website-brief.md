@@ -94,3 +94,9 @@ The founder requested removal of the three icon-only Photography, Video, and Spa
 ## Updated homepage film (2026-11-05)
 
 The homepage film and direct film links use the final cinematic-v1 landscape render `opal-dbecf424acbb4dac` from session `979a5a1e-b156-47b9-80f6-78cfabb97b1d`, experiment `exec-b34dcaf34069`. The founder requested this replacement for current branding. The 1920×1080 H.264/AAC film is 18.517 seconds and 10,782,126 bytes. Its poster comes from one second into the same render. Existing muted playback, controls and reduced-motion handling are preserved.
+
+## Optional hybrid capture tour (2026-12-23)
+
+The compact illustration below “How we capture” opens a larger dialog with a technical explanation. A visitor can play the seven chapters, orbit the scene, or isolate the room and motion layers. It uses the site's orbital artwork and typefaces. The room and figures are drawn in code. This is an illustration of an experimental workflow, with immersive playback presented as a future aim. It includes no session recordings or model downloads.
+
+The separate recorded example remains click-to-load. Visitors without JavaScript can still read the four process steps. The diagram uses a 2D canvas fallback when WebGL is unavailable. To review a change, run the Astro checks and build, then try Play tour, Expand, Escape, layer selection and replay at phone and desktop widths.
