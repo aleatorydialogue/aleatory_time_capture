@@ -39,7 +39,7 @@ test("private writes require publisher credentials and pin exact digest at stora
   const env = {
     FIELDNOTES_UPLOAD_KEY: "test",
     FIELDNOTES_MEDIA: {
-      put: async (key, body, options) => {
+      put: async (key, _body, options) => {
         saved = { key, options };
         return true;
       },

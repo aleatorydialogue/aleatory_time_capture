@@ -13,3 +13,11 @@ dist/
 /public/site_video/opal-73dff5a411cb4d74-poster.jpg
 
 /public/splat-viewer/balloon-v1/
+
+# Checksum-pinned runtime for the unlisted interactive replay
+/public/replay/balloons/index.js
+/public/replay/balloons/index.css
+/public/replay/balloons/block-worker.js
+/public/replay/balloons/compact.svg
+/public/replay/balloons/LICENSE
+/public/replay/balloons/THIRD_PARTY_NOTICES.md

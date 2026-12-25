@@ -70,3 +70,11 @@ The Worker configuration creates the `forms.rememberingpresence.com` custom doma
 6. Delete the test message when finished.
 
 The site deployment workflow runs automatically on `main`. The Worker workflow remains manual so ordinary content changes cannot redeploy the intake system unexpectedly.
+
+## Unlisted long replay
+
+The Balloons replay in `public/replay/balloons/` has no navigation entry and asks crawlers to skip it. Anyone with the URL can play and download it. The optional `?t=31` starts at 31 seconds after Play. The first section still loads to initialize playback. The viewer's `?review` option starts with the controls guide closed.
+
+Run `bash scripts/stage-replay.sh` before the site build for a local copy of the player. Pages stages only the verified viewer bundle and notices for this replay. The page policy pins the viewer's inline `event.stopPropagation()` listener by hash. The browser fetches scene data directly from the site media Worker on Play. Cross-origin access is configured for the production origin.
+
+Deploy the Worker and verify the files before publishing a new replay page. The allowlist in `worker/src/replay-files.json` pins the exact public files. Keep original captures, generated payloads and publisher credentials out of Git. To retire the replay, remove the replay staging step and page and deploy Pages, then remove the corresponding media route and deploy the Worker separately. Readers may retain cached files for ten minutes or save their own copies.
