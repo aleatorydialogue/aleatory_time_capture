@@ -1,0 +1,167 @@
+{
+  "LICENSE": {
+    "bytes": 1077,
+    "mime": "text/plain",
+    "sha256": "44716a2a1040df078772702d677d46f7d97f40c2375bf8221d4b3b741143f823"
+  },
+  "THIRD_PARTY_NOTICES.md": {
+    "bytes": 18282,
+    "mime": "text/plain",
+    "sha256": "b32942380595320491ad0ab8aab8e0b16a0db70ed223485d9a358bc426910ac0"
+  },
+  "block-worker.js": {
+    "bytes": 12883,
+    "mime": "text/javascript",
+    "sha256": "a1e80eba254846257cb18d532284fa9e81395591339d8ee3b2402154731b35d3"
+  },
+  "blocks/00000.dynamic.csp": {
+    "bytes": 5196156,
+    "mime": "application/octet-stream",
+    "sha256": "d30569c434450e2240c7ad0361db1c8a6043d05acfa51f52568d21980339f1f8"
+  },
+  "blocks/00001.dynamic.csp": {
+    "bytes": 9326974,
+    "mime": "application/octet-stream",
+    "sha256": "df2cc8d81c03f586bd8a3a22d1bfbe5ab62325b98133f9abbd5fcd5e1d132bef"
+  },
+  "blocks/00002.dynamic.csp": {
+    "bytes": 10204322,
+    "mime": "application/octet-stream",
+    "sha256": "ae28e972a1a1cd00bff1efe5b3e1edf50698e76ed67d23304cae3fd7e10fb845"
+  },
+  "blocks/00003.dynamic.csp": {
+    "bytes": 9354261,
+    "mime": "application/octet-stream",
+    "sha256": "00c6d0ae5d8be035853a747714063212ea2db05b582686e5c05af33cab51420b"
+  },
+  "blocks/00004.dynamic.csp": {
+    "bytes": 9099908,
+    "mime": "application/octet-stream",
+    "sha256": "5189c13e93758a94c80ca87e2afa0ae7ec1e0980567c4fa9e0f1a0524b26f4a2"
+  },
+  "blocks/00005.dynamic.csp": {
+    "bytes": 8925857,
+    "mime": "application/octet-stream",
+    "sha256": "d648f6c721593b845c0f114f37e9b86ffc7dd62c1c4a3be48b4353a1907dacad"
+  },
+  "blocks/00006.dynamic.csp": {
+    "bytes": 8149491,
+    "mime": "application/octet-stream",
+    "sha256": "aa323661ae9965524563945e9e4745c0e71fd5c91838fdf46a3e7da57392db12"
+  },
+  "blocks/00007.dynamic.csp": {
+    "bytes": 9017005,
+    "mime": "application/octet-stream",
+    "sha256": "65a7975c7ec6d555b7a8a2889fa174c1a875c03e5868869780313ab60b7c7e8c"
+  },
+  "blocks/00008.dynamic.csp": {
+    "bytes": 9247237,
+    "mime": "application/octet-stream",
+    "sha256": "23def1366d12f64c261acf08d4d1a2f509d8bd33fc82f8a8086a7bece6be357c"
+  },
+  "blocks/00009.dynamic.csp": {
+    "bytes": 8954531,
+    "mime": "application/octet-stream",
+    "sha256": "8f39f650e2fa03060ff1bfe13c5de965364ac86c5a14498e52b1ca60d8877afc"
+  },
+  "blocks/00010.dynamic.csp": {
+    "bytes": 9465189,
+    "mime": "application/octet-stream",
+    "sha256": "b0f1a21ab870fb575c467ee8148d9f26035c15731dca9b01d1a344583962d6cc"
+  },
+  "blocks/00011.dynamic.csp": {
+    "bytes": 9541610,
+    "mime": "application/octet-stream",
+    "sha256": "de87f3d1c71d2544ffac2c1f7fca2352a9772a2cefbb80d25468a488caa60093"
+  },
+  "blocks/00012.dynamic.csp": {
+    "bytes": 9115485,
+    "mime": "application/octet-stream",
+    "sha256": "f398a8b3e9b4190dff9fc4264bfa740cb4889fb7841dffb243e09aaea5f6919e"
+  },
+  "blocks/00013.dynamic.csp": {
+    "bytes": 7104816,
+    "mime": "application/octet-stream",
+    "sha256": "95ac06b0dc3b3adf5f7773d99111a8d2648f0834d634db5d223a5f8b84e3f565"
+  },
+  "blocks/00014.dynamic.csp": {
+    "bytes": 8817013,
+    "mime": "application/octet-stream",
+    "sha256": "7b7c0043e3c93ab4d184820efe976acedfaebce94bc1e88ea4de4b992602cebc"
+  },
+  "blocks/00015.dynamic.csp": {
+    "bytes": 9121835,
+    "mime": "application/octet-stream",
+    "sha256": "06fdbf14d1ba4b6463990406c37ef6b4e4b90e1d8ed2b20cc0f27776b60bd52a"
+  },
+  "blocks/00016.dynamic.csp": {
+    "bytes": 9163513,
+    "mime": "application/octet-stream",
+    "sha256": "c573b4a3ae721d771411f66b6506e2b953db342d610509468a004fdaddaedeca"
+  },
+  "blocks/00017.dynamic.csp": {
+    "bytes": 25080319,
+    "mime": "application/octet-stream",
+    "sha256": "cceaffd8bfbe8eb820149522bc05172679bdf908ca44666c52f8aacdc108c630"
+  },
+  "blocks/00018.dynamic.csp": {
+    "bytes": 13895997,
+    "mime": "application/octet-stream",
+    "sha256": "603631b50d73147806b0296e9cd9159f692ab1d8d6c684d566727ec3d7f1202a"
+  },
+  "blocks/00019.dynamic.csp": {
+    "bytes": 9692347,
+    "mime": "application/octet-stream",
+    "sha256": "d14d607b803614a74f785f94752b1a276416da50d84fdfbb2b180274a9c7313d"
+  },
+  "blocks/00020.dynamic.csp": {
+    "bytes": 9878953,
+    "mime": "application/octet-stream",
+    "sha256": "01080597cfbe73d71339849393b572dd1ae95b64983430850525e1739aa1c57b"
+  },
+  "blocks/00021.dynamic.csp": {
+    "bytes": 10403472,
+    "mime": "application/octet-stream",
+    "sha256": "ea5916e14adb3e5390e856827d77097dc2bed74711b377e4db1a5f8263b5915b"
+  },
+  "blocks/00022.dynamic.csp": {
+    "bytes": 9194139,
+    "mime": "application/octet-stream",
+    "sha256": "f5ef7bc59784070a20cb5bed33856a07b833957374feacbf1b98e0869c0ef1ae"
+  },
+  "blocks/00023.dynamic.csp": {
+    "bytes": 9159221,
+    "mime": "application/octet-stream",
+    "sha256": "0acd6654e6d152958686deae40110c446b7e7c0cd91cd1fc2ae8071e3d945f8f"
+  },
+  "blocks/00024.dynamic.csp": {
+    "bytes": 5408053,
+    "mime": "application/octet-stream",
+    "sha256": "775b15f395398e01555d35b270068da59c7c316916d8daf375c5217fac10d7d8"
+  },
+  "index.css": {
+    "bytes": 41278,
+    "mime": "text/css",
+    "sha256": "59758d4d649438caa35f3a2b93b3fb2570559c2f0882c16fc7604f765b58d032"
+  },
+  "index.js": {
+    "bytes": 4043275,
+    "mime": "text/javascript",
+    "sha256": "035fb36e52cb33fc00819ad32eff22b4576e421a70267eafb6321f4691ad4d15"
+  },
+  "room.ply": {
+    "bytes": 22063053,
+    "mime": "application/octet-stream",
+    "sha256": "af5dc7f18b740b3f5056c5b3485d8d7bae12fef28c3d20063edad980b30c6327"
+  },
+  "scene.foundry.json": {
+    "bytes": 7300,
+    "mime": "application/json",
+    "sha256": "923cedd61ddb5e9258acb7004d1c5e2520d9393366f3130b247c376be9020b8f"
+  },
+  "settings.json": {
+    "bytes": 216,
+    "mime": "application/json",
+    "sha256": "59b76654f011bda2a3b6d54f8ac053954707235f09e518fa7ae11416815228e0"
+  }
+}

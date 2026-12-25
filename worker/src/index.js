@@ -1,3 +1,4 @@
+import { replay } from "./replay.js";
 import { review } from "./review.js";
 import {fieldnotes} from './fieldnotes.js';
 const SITE_ORIGIN = "https://rememberingpresence.com";
@@ -80,6 +81,8 @@ async function sendApplicationEmail(data, request, env) {
 
 export default {
   async fetch(request, env) {
+    const stream = await replay(request, env);
+    if (stream) return stream;
     const media=await fieldnotes(request,env);if(media)return media;
     const portrait = await review(request, env);
     if (portrait) return portrait;

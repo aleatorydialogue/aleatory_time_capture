@@ -1,0 +1,73 @@
+// Public playback only for the exact files in this release. No bucket listings.
+import release from "./replay-files.json" with { type: "json" };
+
+const prefix = "/replay/balloons-v1/";
+const headers = {
+  "Access-Control-Allow-Origin": "https://rememberingpresence.com",
+  "Access-Control-Allow-Methods": "GET, HEAD",
+  "Access-Control-Expose-Headers": "Content-Length, ETag, Content-Encoding",
+  "Timing-Allow-Origin": "https://rememberingpresence.com",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+  "X-Robots-Tag": "noindex, nofollow, noarchive, noimageindex",
+  "Referrer-Policy": "no-referrer",
+};
+const empty = (status) => new Response(null, { status, headers });
+
+export async function replay(request, env) {
+  const path = new URL(request.url).pathname;
+  if (!path.startsWith(prefix)) return null;
+  const name = path.slice(prefix.length);
+  if (!Object.hasOwn(release, name)) return empty(404);
+  const { bytes, sha256, mime } = release[name];
+  const key = "stream/balloons-v1/" + sha256;
+  const store = env.FIELDNOTES_MEDIA;
+  if (!store) return empty(503);
+  const method = request.method;
+  if (method === "OPTIONS") return empty(204);
+  if (method === "HEAD" || method === "GET") {
+    const object =
+      method === "HEAD" ? await store.head(key) : await store.get(key);
+    if (
+      !object ||
+      object.size !== bytes ||
+      object.customMetadata?.digest !== sha256
+    )
+      return empty(404);
+    return new Response(method === "HEAD" ? null : object.body, {
+      headers: {
+        ...headers,
+        "Cache-Control": "public, max-age=600, no-transform",
+        "Content-Length": String(bytes),
+        "Content-Type": mime,
+        ETag: '"' + sha256 + '"',
+      },
+    });
+  }
+  if (method !== "PUT" && method !== "DELETE") return empty(405);
+  if (
+    !env.FIELDNOTES_UPLOAD_KEY ||
+    request.headers.get("Authorization") !==
+      "Bearer " + env.FIELDNOTES_UPLOAD_KEY
+  )
+    return empty(401);
+  if (method === "DELETE") {
+    await store.delete(key);
+    return empty(204);
+  }
+  if (!request.body || Number(request.headers.get("Content-Length")) !== bytes)
+    return empty(413);
+  if (request.headers.get("Content-Type") !== mime) return empty(415);
+  // R2 validates the pinned SHA-256 on the incoming stream before committing.
+  try {
+    const saved = await store.put(key, request.body, {
+      sha256,
+      onlyIf: { etagDoesNotMatch: "*" },
+      httpMetadata: { contentType: mime },
+      customMetadata: { digest: sha256 },
+    });
+    return empty(saved ? 201 : 409);
+  } catch {
+    return empty(422);
+  }
+}
