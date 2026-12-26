@@ -15,7 +15,7 @@
       content="default-src 'self'; connect-src 'self' https://forms.rememberingpresence.com blob:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'unsafe-hashes' 'sha256-jHF5hTIlMDyGZRAsNK0HO/WFYrwPvI2I1q0o1xKKB6I='; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'"
     />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="stylesheet" href="./index.css" />
+    <link rel="stylesheet" href="./index.css?v=2" />
     <style>
       @font-face {
         font-family: EB;
@@ -304,12 +304,12 @@
             ><span>Play in 3D</span>
           </button>
           <p id="detail" role="status" aria-live="polite">
-            About 265 MB for one play. Wi-Fi recommended.
+            About 570 MB for a full replay. Wi-Fi recommended.
           </p>
           <noscript>Enable JavaScript to explore this replay.</noscript>
         </section>
         <footer>
-          Experimental reconstruction. Some details can blur as you move.
+          Reconstructed from video. Some hidden details are estimated.
         </footer>
       </article>
     </main>
@@ -317,6 +317,6 @@
       <span id="elapsed"></span
       ><button id="reset" type="button">Reset view</button>
     </div>
-    <script type="module" src="./replay.js"></script>
+    <script type="module" src="./replay.js?v=2"></script>
   </body>
 </html>

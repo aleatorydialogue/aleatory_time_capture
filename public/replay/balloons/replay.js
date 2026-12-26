@@ -1,4 +1,4 @@
-const media = "https://forms.rememberingpresence.com/replay/balloons-v1/";
+const media = "https://forms.rememberingpresence.com/replay/balloons-v2/";
 const intro = document.getElementById("intro");
 const button = document.getElementById("start");
 const title = button.querySelector("span");
@@ -66,7 +66,7 @@ button.addEventListener("click", async () => {
     if (!window.isSecureContext || !window.DecompressionStream)
       throw Error("Incompatible browser");
     const [{ createViewer }, settings] = await Promise.all([
-      import("./index.js"),
+      import("./index.js?v=2"),
       fetch(media + "settings.json").then((r) => {
         if (!r.ok) throw Error("Settings unavailable");
         return r.json();
