@@ -1,7 +1,11 @@
-// Public playback only for the exact files in this release. No bucket listings.
-import release from "./replay-files.json" with { type: "json" };
+// Keep each release and its bucket keys separate, even for identical files.
+import original from "./replay-files.json" with { type: "json" };
+import updated from "./replay-files-v2.json" with { type: "json" };
 
-const prefix = "/replay/balloons-v1/";
+const releases = new Map([
+  ["balloons-v1", original],
+  ["balloons-v2", updated],
+]);
 const headers = {
   "Access-Control-Allow-Origin": "https://rememberingpresence.com",
   "Access-Control-Allow-Methods": "GET, HEAD",
@@ -16,11 +20,14 @@ const empty = (status) => new Response(null, { status, headers });
 
 export async function replay(request, env) {
   const path = new URL(request.url).pathname;
-  if (!path.startsWith(prefix)) return null;
-  const name = path.slice(prefix.length);
+  const match = /^\/replay\/([^/]+)\/(.*)$/.exec(path);
+  if (!match) return null;
+  const [, version, name] = match;
+  const release = releases.get(version);
+  if (!release) return null;
   if (!Object.hasOwn(release, name)) return empty(404);
   const { bytes, sha256, mime } = release[name];
-  const key = "stream/balloons-v1/" + sha256;
+  const key = `stream/${version}/${sha256}`;
   const store = env.FIELDNOTES_MEDIA;
   if (!store) return empty(503);
   const method = request.method;
