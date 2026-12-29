@@ -126,6 +126,20 @@
         background: #0b0d12bf;
         text-align: center;
       }
+      @media (max-height: 640px) {
+        #tip {
+          display: none;
+        }
+        #switches {
+          top: max(5px, env(safe-area-inset-top));
+          left: max(5px, env(safe-area-inset-left));
+          padding: 0 3px;
+        }
+        #switches a {
+          font-size: 12px;
+          padding: 7px 6px;
+        }
+      }
       .foundry-panel {
         display: none !important;
       }
@@ -291,6 +305,43 @@
                 baseScale.z * scale,
               );
             };
+            // A tracked camera can pass outside the scanned kitchen. Fade
+            // intervening room splats only, keeping the actor and floor intact.
+            const room = anchor.findByName("Static environment")?.gsplat;
+            const cam = viewer.app.root.findByName("camera");
+            if (room && cam) {
+              const focus = new Float32Array([x, y, z]);
+              const eyeNow = new Float32Array([cx, cy, cz]);
+              const front = new Float32Array([cx - x, cy - y, cz - z]);
+              room.setParameter("replayFocus", focus);
+              room.setParameter("replayEye", eyeNow);
+              room.setParameter("replayFront", front);
+              room.setWorkBufferModifier({
+                glsl: `
+uniform vec3 replayFocus;
+uniform vec3 replayEye;
+uniform vec3 replayFront;
+void modifySplatCenter(inout vec3 center) {}
+void modifySplatRotationScale(vec3 originalCenter, vec3 modifiedCenter, inout vec4 rotation, inout vec3 scale) {}
+void modifySplatColor(vec3 center, inout vec4 color) {
+    vec3 axis = replayEye - replayFocus;
+    float d = max(0.01, length(axis));
+    vec3 dir = axis / d;
+    vec3 v = center - replayFocus;
+    float along = dot(dir, v);
+    float radius = length(v - dir * along);
+    float cut = smoothstep(0.24, 0.65, along)
+              * (1.0 - smoothstep(1.65, 2.35, radius))
+              * (1.0 - smoothstep(0.69, 0.92, dot(dir,normalize(replayFront))))
+              * smoothstep(-1.53, -1.14, v.y);
+    color.a *= 1.0 - cut;
+}`,
+              });
+              viewer.app.on("framerender", () => {
+                const pos = cam.getPosition();
+                eyeNow.set([pos.x, pos.y, pos.z]);
+              });
+            }
             viewer.app.on("update", move);
             move();
           }
