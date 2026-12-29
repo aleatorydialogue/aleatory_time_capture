@@ -103,6 +103,26 @@ class Publication(unittest.TestCase):
             head.status_code = 200
             d.transfer(root, name, pin, "example")
             conn.put.assert_called_once()
+            # New releases may serve a stale 404 on the first readback.
+            pending = d.requests.HTTPError(response=get)
+            get.status_code = 404
+
+            def visible():
+                get.status_code = 200
+
+            get.raise_for_status.side_effect = [pending, None]
+            with patch(
+                "dance_replay.time.sleep", side_effect=lambda _: visible()
+            ) as retry:
+                d.transfer(root, name, pin, "example")
+                retry.assert_called_once()
+            conn.put.assert_called_once()
+            get.status_code = 404
+            get.raise_for_status.side_effect = pending
+            with self.assertRaises(d.requests.HTTPError):
+                d.transfer(root, name, pin, None)
+            get.raise_for_status.side_effect = None
+            get.status_code = 200
             get.iter_content.return_value = [b"[]"]
             with self.assertRaisesRegex(ValueError, "checksum"):
                 d.transfer(root, name, pin, None)

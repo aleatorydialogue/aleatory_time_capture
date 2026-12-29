@@ -214,7 +214,10 @@ def transfer(root, key, pin, token):
             return
         except requests.RequestException as error:
             code = getattr(error.response, "status_code", None)
-            if attempt == 4 or (code and code < 500 and code not in (408, 429)):
+            # Different edges may briefly disagree just after deploying a new
+            # namespace. Retry only the pinned upload, never accept a missing file.
+            transient = code in (408, 429) or (token and code == 404)
+            if attempt == 4 or (code and code < 500 and not transient):
                 raise
             time.sleep(2**attempt)
 
