@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0b0d12" />
+    <title>Kitchen dance · aleatory Time Machine</title>
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        margin: 0;
+        background: #0b0d12;
+        color: #f2f1ee;
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      #wait,
+      #problem {
+        position: fixed;
+        inset: 0;
+        background: #0b0d12;
+        color: #f2f1ee;
+        z-index: 90;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        pointer-events: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #wait img {
+        width: 56px;
+        margin: auto;
+      }
+      #wait b {
+        font:
+          normal 32px Georgia,
+          serif;
+        margin: 18px auto 8px;
+      }
+      #wait small,
+      #problem p {
+        color: #b5b8c3;
+        max-width: 28ch;
+        margin: auto;
+      }
+      #wait::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          #47b9f8 23%,
+          #39e879 23% 70%,
+          #aa56f7 70% 85%,
+          #f2ec51 85%
+        );
+      }
+      #problem {
+        pointer-events: auto;
+        gap: 16px;
+      }
+      #problem a {
+        color: #47b9f8;
+      }
+      #switches {
+        position: fixed;
+        z-index: 36;
+        top: max(14px, env(safe-area-inset-top));
+        left: max(14px, env(safe-area-inset-left));
+        background: #0b0d12df;
+        border: 1px solid #ffffff28;
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        padding: 3px 6px;
+        box-shadow: 0 3px 14px #0002;
+      }
+      #switches img {
+        width: 25px;
+        margin: 2px 4px;
+      }
+      #switches a {
+        font:
+          500 13px system-ui,
+          sans-serif;
+        text-decoration: none;
+        color: #f2f1ee;
+        padding: 8px 10px;
+        border-radius: 18px;
+      }
+      #switches a:hover,
+      #switches a:focus-visible {
+        background: #353943;
+      }
+      #switches a + a {
+        border-left: 1px solid #ffffff29;
+        border-radius: 0 18px 18px 0;
+      }
+      #tip {
+        position: fixed;
+        top: max(70px, calc(env(safe-area-inset-top) + 56px));
+        left: 50%;
+        width: max-content;
+        max-width: 88%;
+        transform: translateX(-50%);
+        color: #f2f1ee;
+        z-index: 30;
+        pointer-events: none;
+        font:
+          13px system-ui,
+          sans-serif;
+        padding: 7px 15px;
+        border-radius: 20px;
+        background: #0b0d12bf;
+        text-align: center;
+      }
+      .foundry-panel {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wait" role="status">
+      <img alt="" id="brand" width="56" height="56" /><b>Kitchen dance</b
+      ><small id="progress">Opening the room…</small>
+    </div>
+    <div id="problem" hidden role="alert">
+      <p>
+        This scene could not load. Check your connection and use a browser with
+        WebGL enabled.
+      </p>
+      <a href="?detail=0">Try the lighter version</a>
+    </div>
+    <nav id="switches" aria-label="Viewing options" hidden>
+      <img id="stamp" alt="aleatory" width="25" height="25" /><a
+        id="framing"
+        href="?frame=room"
+        >Room view</a
+      ><a id="quality" href="?detail=0">Lighter stream</a>
+    </nav>
+    <div id="tip" hidden>Drag to look around · Pinch or scroll to zoom</div>
+    <script type="module">
+      const src =
+        location.hostname === "rememberingpresence.com" ||
+        location.hostname === "www.rememberingpresence.com"
+          ? "https://forms.rememberingpresence.com/replay/dm2r69xqb8sfhjvp/"
+          : new URL("./", location.href).href;
+      const by = (id) => document.getElementById(id);
+      function fail(error) {
+        console.error(error);
+        by("wait").hidden = true;
+        by("problem").hidden = false;
+      }
+      try {
+        for (const id of ["brand", "stamp"]) by(id).src = src + "compact.svg";
+        for (const file of ["index.css", "brand-v1.css", "compact.svg"]) {
+          const link = document.createElement("link");
+          link.rel = file.endsWith(".svg") ? "icon" : "stylesheet";
+          link.href = src + file;
+          document.head.append(link);
+        }
+        const params = new URLSearchParams(location.search),
+          contentUrl = src + "hero.foundry.json";
+        const [scene, settings, { createViewer }, { install }] =
+          await Promise.all([
+            fetch(contentUrl),
+            fetch(src + "settings.json"),
+            import(src + "index.js"),
+            import(src + "frames.mjs"),
+          ]);
+        if (!scene.ok || !settings.ok) throw Error("Missing scene");
+        const setup = await settings.json(),
+          config = await scene.clone().json();
+        const detailOn =
+          !!config.detail &&
+          params.get("detail") !== "0" &&
+          params.get("reader") !== "ply";
+        const follow =
+          params.get("frame") !== "room" &&
+          !params.has("ar") &&
+          !params.has("vr");
+        const cache = (window.frameCache = await install(config, src, {
+          whole: true,
+        }));
+        if (detailOn)
+          (await import(src + "detail.mjs")).detail(cache, config, src);
+        // Center below the head so the hands and feet stay in view.
+        const look = ([x, y, z]) => [x, y - 0.38, z];
+        const [x, y, z] = look(config.focus[0]);
+        const [cx, cy, cz] = setup.camera.position;
+        if (follow) {
+          const angle = (Number(params.get("angle") || 0) * Math.PI) / 180;
+          const dx = cx - x,
+            dz = cz - z;
+          const distance = Math.hypot(dx, cy - y, dz);
+          setup.camera = {
+            startAnim: "none",
+            target: [x, y, z],
+            position: [
+              x + dx * Math.cos(angle) + dz * Math.sin(angle),
+              cy,
+              z + dz * Math.cos(angle) - dx * Math.sin(angle),
+            ],
+            fov: Math.min(
+              96,
+              (360 / Math.PI) *
+                Math.atan(
+                  (1.56 * Math.max(1, innerWidth / innerHeight)) / distance,
+                ),
+            ),
+          };
+        }
+        const viewer = await createViewer({
+          container: document.body,
+          contents: Promise.resolve(scene),
+          contentUrl,
+          settings: setup,
+          ui: true,
+          exposeGlobals: true,
+          renderer: "webgl",
+          ar: params.has("ar"),
+          vr: params.has("vr"),
+        });
+        viewer.events.on("foundry:error", fail);
+        viewer.app.on("foundry:loading", (v) => {
+          if (v.percent > 0)
+            by("progress").textContent =
+              "Loading the room · " + Math.round(v.percent) + "%";
+        });
+        function ready() {
+          // Two-pixel culling drops the fitted head on narrow displays.
+          viewer.app.scene.gsplat.minPixelSize = 0.5;
+          viewer.app.renderNextFrame = true;
+          viewer.state.cameraMode = "orbit";
+          // The keyboard cheat sheet otherwise hides the subject on small screens.
+          document.querySelector(".sse-controlsHintClose")?.click();
+          const anchor = viewer.app.root.findByName("Foundry scene");
+          if (follow && anchor) {
+            // Move the registered room and performer together around the
+            // measured eye. A translation alone leaves the real lens as
+            // soon as the dancer moves and produces a second outline.
+            const v = anchor.getLocalPosition().clone();
+            const eye = v.clone().set(cx, cy, cz);
+            const baseRot = anchor.getLocalRotation().clone(),
+              baseScale = anchor.getLocalScale().clone();
+            const desired = v.clone().set(x, y, z).sub(eye);
+            const distance = desired.length();
+            desired.normalize();
+            const r = baseRot.clone(),
+              goal = baseRot.clone(),
+              shift = v.clone(),
+              direction = v.clone();
+            const move = () => {
+              if (viewer.app.xr?.active) return;
+              const f = Math.min(
+                config.count - 1,
+                Math.max(0, viewer.state.animationTime * config.fps),
+              );
+              const i = Math.floor(f),
+                j = Math.ceil(f),
+                w = f - i;
+              const a = look(config.focus[i]),
+                b = look(config.focus[j]);
+              direction
+                .set(
+                  a[0] + w * (b[0] - a[0]),
+                  a[1] + w * (b[1] - a[1]),
+                  a[2] + w * (b[2] - a[2]),
+                )
+                .sub(eye);
+              const scale = distance / Math.max(0.01, direction.length());
+              r.setFromDirections(direction.normalize(), desired);
+              r.transformVector(eye, shift).mulScalar(-scale).add(eye);
+              anchor.setLocalPosition(shift);
+              anchor.setLocalRotation(goal.mul2(r, baseRot));
+              anchor.setLocalScale(
+                baseScale.x * scale,
+                baseScale.y * scale,
+                baseScale.z * scale,
+              );
+            };
+            viewer.app.on("update", move);
+            move();
+          }
+          const t = Number(params.get("t"));
+          if (t > 0 && t < config.count / config.fps) viewer.seek(t);
+          by("framing").textContent = follow ? "Room view" : "Follow";
+          by("quality").hidden =
+            !config.detail || params.get("reader") === "ply";
+          by("quality").textContent = detailOn
+            ? "Lighter stream"
+            : "More detail";
+          for (const id of ["framing", "quality"]) {
+            by(id).addEventListener("click", () => {
+              const to = new URL(location.href);
+              to.searchParams.set("t", viewer.state.animationTime.toFixed(4));
+              if (id === "framing")
+                to.searchParams.set("frame", follow ? "room" : "follow");
+              else to.searchParams.set("detail", detailOn ? "0" : "1");
+              by(id).href = to.href;
+            });
+          }
+          by("wait").hidden = true;
+          by("switches").hidden = false;
+          by("tip").hidden = false;
+          const hide = () => (by("tip").hidden = true);
+          setTimeout(hide, 4200);
+          window.addEventListener("pointerdown", hide, { once: true });
+        }
+        if (viewer.state.loaded) ready();
+        else viewer.events.once("loaded:changed", ready);
+      } catch (err) {
+        fail(err);
+      }
+    </script>
+  </body>
+</html>
