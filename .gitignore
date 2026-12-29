@@ -21,3 +21,6 @@ dist/
 /public/replay/balloons/compact.svg
 /public/replay/balloons/LICENSE
 /public/replay/balloons/THIRD_PARTY_NOTICES.md
+
+# Local Python release checks
+/scripts/__pycache__/

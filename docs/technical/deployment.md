@@ -78,3 +78,44 @@ The Balloons replay in `public/replay/balloons/` has no navigation entry and ask
 Run `bash scripts/stage-replay.sh` before the site build for a local copy of the player. Pages stages only the verified viewer bundle and notices for this replay. The page policy pins the viewer's inline `event.stopPropagation()` listener by hash. The browser fetches scene data directly from the site media Worker on Play. Cross-origin access is configured for the production origin.
 
 Deploy the Worker and verify the files before publishing a new replay page. The active allowlist in `worker/src/replay-files-v2.json` pins the exact public files in the balloons-v2 namespace. Version 2 streams 25 sections and one shared room. It requires the matching viewer and decoder. Keep the original allowlist and balloons-v1 assets for rollback. Revert the Pages switch alone and run the original staging script to recover the prior page. To verify rollback, check the original hashes and confirm that the page requests only v1 media. Keep original captures, generated payloads and publisher credentials out of Git. To retire the replay, remove the replay staging step and page and deploy Pages, then remove the corresponding media route and deploy the Worker separately. Readers may retain cached files for ten minutes or save their own copies.
+
+## Unlinked dance playback
+
+The dance player uses the same delivery split as Balloons. Pages serves only the authored HTML. The existing Worker exposes a second set of immutable approved derivatives from the private media bucket. The Worker checks the exact filename, byte length, media type and SHA-256 on upload. It serves only the pinned objects. All media responses and the page request exclusion from search. No navigation or sitemap entry points to the page. **Anyone who finds the URL can download the scene.** The path is visible in this public repository. This workflow is only for the approved public example.
+
+Use a sealed site directory outside this checkout. Review the derivatives and publication scope first. Keep camera originals, private receipts, builds, credential files and browser recordings out of Git. Each of the 300 time groups in this release has a matching body and detail page. The shared room and rig load separately. The release checker verifies the complete 4,491-frame clock and the hashes against the scene index before creating the Worker pins. Repeating the upload skips objects already present and verifies their public bytes. A different release needs its own namespace. Do not reuse a published namespace.
+
+On the publishing machine use Node 24, Python 3.10 or later with Requests and the existing GitHub CLI sign-in. The publisher uses the existing local Field Notes credential for authenticated writes to the forms host. Keep credentials off the command line. Run from the repository root with `SITE` set to the absolute sealed directory.
+
+```sh
+python3 scripts/dance_replay.py prepare "$SITE"
+python3 scripts/dance_replay.py check "$SITE"
+python3 -B scripts/test_dance_replay.py
+npm ci
+(cd worker && npm ci && npm test)
+bash scripts/stage-balloon.sh
+bash scripts/stage-replay.sh
+npm run check
+PUBLIC_APPLICATION_FORM_ENDPOINT=https://forms.rememberingpresence.com/apply npm run build
+```
+
+Commit the reviewed source, the generated Worker allowlist and the corresponding page. Check the diff for unwanted files before pushing the release branch. Deploy the Worker from that exact revision. Wait for its successful workflow result before uploading the media. The uploader probes with settings, checks all dependencies and sends the scene index last. It reads every file back and checks length, digest, media type, crawler exclusion and production CORS. Use `verify` in place of `upload` for a read-only recheck.
+
+```sh
+BRANCH=site/dance-web-20261229
+git push origin HEAD:refs/heads/"$BRANCH"
+gh workflow run deploy-worker.yml --ref "$BRANCH"
+gh run list --workflow deploy-worker.yml --branch "$BRANCH" --limit 1
+gh run watch "$WORKER_RUN_ID" --exit-status
+python3 scripts/dance_replay.py upload "$SITE"
+```
+
+Check that production has not advanced independently. Use a fast-forward push to main and wait for the Pages workflow. Check the HTTPS page and media on both phone and desktop, including seeking to the final seconds, returning to the beginning and moving behind the performer. Verify the homepage and both Balloons routes still work.
+
+```sh
+git push origin HEAD:refs/heads/main
+gh run list --workflow deploy-pages.yml --branch main --limit 1
+gh run watch "$PAGES_RUN_ID" --exit-status
+```
+
+For an ordinary rollback, revert only the dance release on main, deploy Pages and then dispatch the Worker workflow on the reverted source. For an urgent withdrawal, disable the Worker namespace first. The previous Pages revision was `fe7d6c1` and its Worker source matches the deployed Worker revision `e015c25`. Avoid redeploying old intake code over subsequent changes. Verify the dance routes no longer return content, the application endpoint is healthy and both previous releases are unaffected. Cached files may persist for ten minutes and visitors may keep copies. Keep the file inventory for separately authorized storage retirement.

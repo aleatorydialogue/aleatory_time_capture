@@ -1,8 +1,10 @@
 // Keep each release and its bucket keys separate, even for identical files.
 import original from "./replay-files.json" with { type: "json" };
+import dance from "./replay-files-dance.json" with { type: "json" };
 import updated from "./replay-files-v2.json" with { type: "json" };
 
 const releases = new Map([
+  ["dm2r69xqb8sfhjvp", dance],
   ["balloons-v1", original],
   ["balloons-v2", updated],
 ]);
